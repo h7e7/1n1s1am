@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eyes with Islam — 이슬람의 눈으로 예술을 본다</title>
+<style>
+  /* ===================== RESET ===================== */
+  :root{
+    --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+  body{
+    background:#ffffff;
+    color:#0a0a0a;
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  body[dir="rtl"]{
+    font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic", -apple-system, system-ui, sans-serif;
+  }
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:#000;color:#fff;}
+
+  /* ===================== TYPE SCALE ===================== */
+  .display-xl{
+    font-size:clamp(56px, 11vw, 168px);
+    font-weight:300;
+    line-height:0.95;
+    letter-spacing:-0.045em;
+  }
+  .display-lg{
+    font-size:clamp(40px, 6vw, 88px);
+    font-weight:300;
+    line-height:1.02;
+    letter-spacing:-0.035em;
+  }
+  .display-md{
+    font-size:clamp(28px, 3.6vw, 52px);
+    font-weight:400;
+    line-height:1.1;
+    letter-spacing:-0.025em;
+  }
+  .body-lg{
+    font-size:clamp(17px, 1.4vw, 22px);
+    font-weight:400;
+    line-height:1.55;
+    letter-spacing:-0.008em;
+  }
+  .body{
+    font-size:16px;
+    font-weight:400;
+    line-height:1.65;
+    letter-spacing:0;
+  }
+  .small{font-size:12px;font-weight:400;line-height:1.5;letter-spacing:0.01em;}
+  .label{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+  }
+  .num{
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.22em;
+    font-variant-numeric:tabular-nums;
+  }
+  .arabic-display{
+    font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Amiri",serif;
+    direction:rtl;
+    font-weight:500;
+  }
+
+  /* ===================== SCROLL-DRIVEN MOTION ===================== */
+  .reveal{
+    opacity:0;
+    transform:translateY(48px);
+    transition:opacity 1.2s var(--ease-apple), transform 1.2s var(--ease-apple);
+    will-change:opacity, transform;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal.d1{transition-delay:.08s;}
+  .reveal.d2{transition-delay:.16s;}
+  .reveal.d3{transition-delay:.24s;}
+  .reveal.d4{transition-delay:.32s;}
+  .reveal.d5{transition-delay:.40s;}
+  .reveal.scale-in{transform:translateY(48px) scale(.96);}
+  .reveal.scale-in.in{transform:translateY(0) scale(1);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ===================== SECTION BACKGROUNDS & TRANSITIONS ===================== */
+  .bg-white{background:#fff;color:#0a0a0a;}
+  .bg-black{background:#000;color:#fff;}
+
+  /* Tall gradient transition zones — Apple-style soft hand-off */
+  .transition-zone{
+    height:55vh;
+    min-height:380px;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .transition-zone.w-to-b{
+    background:linear-gradient(to bottom, #fff 0%, #f0f0f0 18%, #6a6a6a 55%, #0e0e0e 88%, #000 100%);
+  }
+  .transition-zone.b-to-w{
+    background:linear-gradient(to bottom, #000 0%, #0e0e0e 12%, #6a6a6a 45%, #f0f0f0 82%, #fff 100%);
+  }
+  .transition-zone .ornament svg{
+    opacity:.32;stroke:#888;
+  }
+
+  /* ===================== SCROLL PROGRESS ===================== */
+  .scroll-progress{
+    position:fixed;top:0;left:0;right:0;height:2px;
+    background:rgba(0,0,0,0.04);z-index:200;pointer-events:none;
+    transition:background .6s var(--ease-soft);
+  }
+  body.is-dark .scroll-progress{background:rgba(255,255,255,0.08);}
+  .scroll-progress .bar{
+    height:100%;background:#000;width:0%;
+    transition:width .12s linear, background .6s var(--ease-soft);
+  }
+  body.is-dark .scroll-progress .bar{background:#fff;}
+
+  /* ===================== NAV ===================== */
+  nav.top{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:20px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    backdrop-filter:saturate(180%) blur(24px);
+    -webkit-backdrop-filter:saturate(180%) blur(24px);
+    background:rgba(255,255,255,0.72);
+    border-bottom:1px solid rgba(0,0,0,0.06);
+    transition:background .6s var(--ease-soft), color .6s var(--ease-soft), border-color .6s var(--ease-soft);
+  }
+  nav.top.dark{
+    background:rgba(0,0,0,0.62);
+    color:#fff;
+    border-bottom-color:rgba(255,255,255,0.08);
+  }
+  .nav-search{
+    width:36px;height:36px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid currentColor;
+    transition:all .35s var(--ease-apple);
+  }
+  .nav-search:hover{background:#000;color:#fff;border-color:#000;transform:scale(1.05);}
+  nav.top.dark .nav-search:hover{background:#fff;color:#000;border-color:#fff;}
+  .nav-mark{font-weight:600;letter-spacing:0.22em;font-size:11px;text-transform:uppercase;}
+  .nav-lang{display:flex;gap:2px;align-items:center;}
+  .nav-lang button{
+    padding:6px 10px;font-size:11px;letter-spacing:0.1em;font-weight:500;
+    opacity:0.45;transition:opacity .35s var(--ease-soft);
+  }
+  .nav-lang button.on{opacity:1;font-weight:600;}
+  .nav-lang button:hover{opacity:1;}
+  .nav-lang span.sep{opacity:0.25;font-size:10px;}
+
+  /* ===================== HERO ===================== */
+  section.hero{
+    min-height:100vh;
+    background:#000;color:#fff;
+    position:relative;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:120px 28px 60px;
+    overflow:hidden;
+  }
+  .hero-pattern{
+    position:absolute;inset:-10% 0 -10% 0;
+    opacity:0.10;
+    pointer-events:none;
+    transition:transform .1s linear;
+    will-change:transform;
+  }
+  .hero-kicker{
+    position:absolute;top:120px;left:28px;
+    display:flex;align-items:center;gap:14px;
+    color:#fff;
+  }
+  body[dir="rtl"] .hero-kicker{left:auto;right:28px;}
+  .hero-kicker .line{width:48px;height:1px;background:#fff;opacity:0.6;}
+  .hero-arabic{
+    margin-bottom:36px;
+    font-size:clamp(42px, 7vw, 110px);
+    line-height:1;
+    color:#fff;
+    opacity:0.92;
+  }
+  .hero-title{
+    color:#fff;
+    margin-bottom:32px;
+    max-width:1200px;
+  }
+  .hero-sub{
+    color:rgba(255,255,255,0.65);
+    max-width:640px;
+    margin-bottom:80px;
+  }
+  .hero-foot{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    color:rgba(255,255,255,0.5);
+    flex-wrap:wrap;gap:20px;
+  }
+  .scroll-cue{
+    display:inline-flex;align-items:center;gap:10px;
+    color:#fff;
+    border:none;background:none;padding:0;
+  }
+  .scroll-cue .arrow{
+    width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.4);
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:all .2s;
+  }
+  .scroll-cue:hover .arrow{background:#fff;color:#000;border-color:#fff;}
+
+  /* ===================== SECTIONS ===================== */
+  section.editorial{
+    padding:160px 28px 200px;
+    position:relative;
+  }
+  section.editorial.dark{
+    background:#000;color:#fff;
+  }
+  .container{max-width:1280px;margin:0 auto;}
+  .section-head{
+    display:grid;grid-template-columns:200px 1fr;gap:40px;
+    margin-bottom:80px;
+    align-items:start;
+  }
+  body[dir="rtl"] .section-head{direction:rtl;}
+  .section-num{
+    color:#888;
+    padding-top:8px;
+  }
+  section.dark .section-num{color:#666;}
+  .section-title{max-width:900px;}
+
+  /* ===================== 01 — MANIFESTO ===================== */
+  .manifesto{
+    display:grid;grid-template-columns:200px 1fr;gap:40px;
+  }
+  body[dir="rtl"] .manifesto{direction:rtl;}
+  .manifesto .body{
+    max-width:760px;
+    column-count:1;
+  }
+  .manifesto p{margin-bottom:1.4em;}
+  .manifesto p:first-child::first-letter{
+    font-size:5em;float:left;line-height:0.9;
+    margin:0.05em 0.08em 0 0;font-weight:300;
+  }
+  body[dir="rtl"] .manifesto p:first-child::first-letter{float:right;margin:0.05em 0 0 0.08em;}
+
+  /* ===================== 02 — THREE LIGHTS ===================== */
+  .three-lights{display:grid;grid-template-columns:repeat(3, 1fr);gap:1px;background:#ececec;border:1px solid #ececec;}
+  section.dark .three-lights{background:#1a1a1a;border-color:#1a1a1a;}
+  .light{background:#fff;padding:48px 36px;display:flex;flex-direction:column;gap:24px;min-height:380px;transition:background .8s var(--ease-soft);}
+  section.dark .light{background:#000;}
+  .light .ar{font-size:36px;color:#000;font-weight:500;}
+  section.dark .light .ar{color:#fff;}
+  .light h3{font-size:24px;font-weight:500;letter-spacing:-0.015em;}
+  .light .src{font-size:11px;letter-spacing:0.15em;color:#888;text-transform:uppercase;margin-top:auto;padding-top:24px;border-top:1px solid #ececec;}
+  section.dark .light .src{border-top-color:#222;color:#666;}
+
+  /* ===================== 03 — SIX BORDERS ===================== */
+  .borders{border-top:1px solid #ececec;}
+  section.dark .borders{border-top-color:#1a1a1a;}
+  .border-row{
+    display:grid;grid-template-columns:80px 1fr 200px 60px;gap:32px;
+    padding:36px 0;border-bottom:1px solid #ececec;
+    align-items:start;
+    transition:background .15s;
+  }
+  body[dir="rtl"] .border-row{direction:rtl;}
+  section.dark .border-row{border-bottom-color:#1a1a1a;}
+  .border-row:hover{background:#fafafa;}
+  section.dark .border-row:hover{background:#080808;}
+  .border-row .num{padding-top:6px;}
+  .border-row h4{font-size:26px;font-weight:500;letter-spacing:-0.015em;margin-bottom:8px;}
+  .border-row .ar{font-size:18px;color:#888;margin-bottom:12px;font-weight:500;}
+  section.dark .border-row .ar{color:#666;}
+  .border-row .desc{font-size:14px;color:#555;line-height:1.55;max-width:560px;}
+  section.dark .border-row .desc{color:#999;}
+  .border-row .level{
+    font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+    padding-top:8px;color:#000;
+  }
+  section.dark .border-row .level{color:#fff;}
+  .border-row .level.high{color:#000;}
+  .border-row .level.preferred::before{content:"◇ ";}
+  .border-row .level.critical::before{content:"● ";}
+  .border-row .level.medium::before{content:"○ ";}
+
+  /* ===================== 04 — PIPELINE ===================== */
+  .stages{display:grid;grid-template-columns:repeat(5, 1fr);gap:1px;background:#ececec;border:1px solid #ececec;}
+  section.dark .stages{background:#1a1a1a;border-color:#1a1a1a;}
+  .stage{background:#fff;padding:36px 24px;display:flex;flex-direction:column;gap:18px;min-height:280px;transition:background .8s var(--ease-soft);}
+  section.dark .stage{background:#000;}
+  .stage .num{color:#888;}
+  .stage h4{font-size:17px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;}
+  .stage p{font-size:13px;font-weight:400;line-height:1.55;color:#666;margin-top:auto;}
+  section.dark .stage p{color:#888;}
+
+  /* ===================== 05 — CASES ===================== */
+  .cases{display:grid;grid-template-columns:repeat(3, 1fr);gap:24px;}
+  .case{
+    border:1px solid #000;
+    padding:32px 28px;
+    display:flex;flex-direction:column;gap:18px;min-height:340px;
+    transition:all .5s var(--ease-apple);
+    cursor:pointer;
+  }
+  section.dark .case{border-color:#fff;}
+  .case:hover{background:#000;color:#fff;transform:translateY(-4px);}
+  section.dark .case:hover{background:#fff;color:#000;}
+  .case .verdict{font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;}
+  .case h4{font-size:24px;font-weight:500;letter-spacing:-0.015em;line-height:1.2;}
+  .case .meta{font-size:12px;font-weight:400;color:#888;}
+  .case:hover .meta{color:#aaa;}
+  section.dark .case .meta{color:#666;}
+  section.dark .case:hover .meta{color:#444;}
+  .case p{font-size:13px;line-height:1.55;margin-top:auto;}
+
+  /* ===================== CTA ===================== */
+  section.cta{
+    background:#000;color:#fff;
+    padding:200px 28px 220px;
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .cta-pattern{position:absolute;inset:0;opacity:0.06;pointer-events:none;transition:transform .1s linear;will-change:transform;}
+  .cta-kicker{margin-bottom:32px;color:rgba(255,255,255,0.5);position:relative;z-index:2;}
+  .cta-arabic{
+    margin-bottom:36px;
+    font-size:clamp(36px, 5vw, 84px);
+    color:rgba(255,255,255,0.85);
+    position:relative;z-index:2;
+  }
+  .cta-button{
+    display:inline-flex;align-items:center;gap:18px;
+    padding:24px 44px;
+    border:1px solid rgba(255,255,255,0.5);
+    border-radius:999px;
+    font-size:clamp(20px, 2.4vw, 32px);
+    font-weight:400;letter-spacing:0.01em;
+    color:#fff;
+    transition:all .5s var(--ease-apple);
+    margin:24px 0 32px;
+    position:relative;z-index:2;
+  }
+  .cta-button:hover{background:#fff;color:#000;border-color:#fff;transform:scale(1.03);}
+  .cta-button .arrow{
+    transition:transform .25s;
+  }
+  .cta-button:hover .arrow{transform:translateX(6px);}
+  body[dir="rtl"] .cta-button:hover .arrow{transform:translateX(-6px);}
+  .cta-sub{color:rgba(255,255,255,0.55);max-width:560px;margin:0 auto;position:relative;z-index:2;}
+
+  /* ===================== FOOTER ===================== */
+  footer{padding:48px 28px;background:#000;color:rgba(255,255,255,0.55);}
+  .footer-inner{
+    max-width:1280px;margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+
+  /* ===================== MODAL ===================== */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(255,255,255,0.96);
+    backdrop-filter:saturate(180%) blur(28px);-webkit-backdrop-filter:saturate(180%) blur(28px);
+    display:flex;align-items:flex-start;justify-content:center;
+    overflow-y:auto;
+    padding:40px 20px;
+    opacity:0;visibility:hidden;
+    transition:opacity .55s var(--ease-apple), visibility .55s;
+  }
+  .modal-backdrop.open{opacity:1;visibility:visible;}
+  .modal{
+    width:100%;max-width:1200px;
+    background:#fff;
+    border:1px solid #000;
+    padding:48px;
+    position:relative;
+    transform:translateY(48px) scale(.985);
+    opacity:0;
+    transition:transform .7s var(--ease-apple), opacity .55s var(--ease-apple);
+  }
+  .modal-backdrop.open .modal{transform:translateY(0) scale(1);opacity:1;}
+  .modal-close{
+    position:absolute;top:24px;right:24px;
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid #000;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s;
+  }
+  body[dir="rtl"] .modal-close{right:auto;left:24px;}
+  .modal-close:hover{background:#000;color:#fff;}
+  .modal h2{margin-bottom:8px;}
+  .modal-sub{color:#666;margin-bottom:36px;max-width:600px;}
+
+  .upload-zone{
+    border:1px dashed #000;
+    padding:56px 32px;text-align:center;
+    cursor:pointer;
+    transition:background .2s;
+    margin-bottom:24px;
+  }
+  .upload-zone:hover{background:#fafafa;}
+  .upload-zone.over{background:#f4f4f4;}
+  .upload-icon{margin:0 auto 18px;}
+  .upload-zone .h{font-size:18px;font-weight:400;margin-bottom:8px;}
+  .upload-zone .s{font-size:12px;color:#888;}
+
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-row label{display:block;}
+  .form-row .label{margin-bottom:8px;color:#888;}
+  .form-row input{
+    width:100%;padding:12px 14px;
+    border:1px solid #000;background:#fff;color:#000;
+    font-family:inherit;font-size:14px;font-weight:300;
+  }
+  .form-row input:focus{outline:none;background:#fafafa;}
+
+  .modal-actions{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    padding:14px 28px;
+    border:1px solid #000;
+    font-size:13px;letter-spacing:0.05em;
+    transition:all .2s;
+    background:#fff;color:#000;
+  }
+  .btn:hover{background:#000;color:#fff;}
+  .btn.primary{background:#000;color:#fff;}
+  .btn.primary:hover{background:#fff;color:#000;}
+  .btn.ghost{border-color:#ccc;color:#666;}
+
+  .key-row{display:flex;gap:12px;margin-bottom:8px;}
+  .key-row input{flex:1;padding:10px 12px;border:1px solid #ddd;font-family:inherit;font-size:12px;font-weight:300;}
+
+  /* ===================== RESULTS ===================== */
+  #results{display:none;margin-top:48px;border-top:1px solid #000;padding-top:48px;}
+  #results.shown{display:block;}
+  .verdict-box{
+    border:1px solid #000;
+    padding:32px;
+    margin-bottom:32px;
+  }
+  .verdict-box.haram{background:#000;color:#fff;}
+  .verdict-label{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#888;margin-bottom:10px;}
+  .verdict-box.haram .verdict-label{color:#888;}
+  .verdict-main{font-size:clamp(28px, 3.5vw, 44px);font-weight:200;letter-spacing:-0.02em;margin-bottom:16px;}
+  .verdict-bar{height:2px;background:#eee;position:relative;margin:24px 0 8px;}
+  .verdict-box.haram .verdict-bar{background:#222;}
+  .verdict-bar .marker{position:absolute;top:-5px;width:12px;height:12px;background:#000;transform:translateX(-50%);}
+  .verdict-box.haram .verdict-bar .marker{background:#fff;}
+  .verdict-scale{display:flex;justify-content:space-between;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#888;}
+
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ececec;border:1px solid #ececec;}
+  .result-cell{background:#fff;padding:24px;}
+  .result-cell.full{grid-column:span 2;}
+  .result-cell .label{color:#888;margin-bottom:14px;}
+  .result-cell .item{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #f0f0f0;}
+  .result-cell .item:last-child{border-bottom:none;}
+  .flag{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;}
+  .flag.ok::before{content:"○ ";}
+  .flag.warn::before{content:"◐ ";}
+  .flag.bad::before{content:"● ";}
+
+  .ensemble-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .ensemble-cell{border:1px solid #ececec;padding:20px;}
+  .ensemble-cell .label{margin-bottom:12px;}
+
+  /* loading */
+  .loading{
+    display:flex;align-items:center;gap:16px;color:#888;font-size:13px;margin:24px 0;
+  }
+  .loading .pip{
+    width:6px;height:6px;background:#000;border-radius:50%;
+    animation:pip 1.2s infinite ease-in-out;
+  }
+  .loading .pip:nth-child(2){animation-delay:0.2s;}
+  .loading .pip:nth-child(3){animation-delay:0.4s;}
+  @keyframes pip{0%,80%,100%{opacity:0.2;transform:scale(0.8);}40%{opacity:1;transform:scale(1);}}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px){
+    .three-lights{grid-template-columns:1fr;}
+    .stages{grid-template-columns:1fr 1fr;}
+    .cases{grid-template-columns:1fr;}
+    .section-head, .manifesto{grid-template-columns:1fr;gap:16px;}
+    .border-row{grid-template-columns:60px 1fr;gap:16px;}
+    .border-row .level, .border-row .ar{grid-column:2;}
+    .form-row{grid-template-columns:1fr;}
+    .result-grid, .ensemble-grid{grid-template-columns:1fr;}
+    .result-cell.full{grid-column:auto;}
+    nav.top{padding:16px 20px;}
+    section.editorial{padding:100px 20px 120px;}
+    section.cta{padding:120px 20px 140px;}
+    .modal{padding:32px 24px;}
+    .transition-zone{height:40vh;min-height:280px;}
+  }
+
+  /* ===================== RTL ADJUSTMENTS ===================== */
+  body[dir="rtl"] .hero-kicker .line{order:2;}
+  body[dir="rtl"] .scroll-cue{flex-direction:row-reverse;}
+  body[dir="rtl"] .cta-button .arrow svg{transform:scaleX(-1);}
+</style>
+</head>
+<body lang="ko">
+
+<!-- ============================================ SCROLL PROGRESS ============================================ -->
+<div class="scroll-progress"><div class="bar" id="scrollBar"></div></div>
+
+<!-- ============================================ NAV ============================================ -->
+<nav class="top" id="topnav">
+  <button class="nav-search" onclick="openModal()" aria-label="작품 검수 열기">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="20" y2="20"/>
+    </svg>
+  </button>
+  <div class="nav-mark" data-i18n="nav_mark">Eyes · Islam</div>
+  <div class="nav-lang">
+    <button class="on" data-lang="ko" onclick="setLang('ko')">KO</button>
+    <span class="sep">/</span>
+    <button data-lang="en" onclick="setLang('en')">EN</button>
+    <span class="sep">/</span>
+    <button data-lang="ar" onclick="setLang('ar')">عربي</button>
+  </div>
+</nav>
+
+<!-- ============================================ HERO ============================================ -->
+<section class="hero" id="hero">
+  <!-- Girih SVG pattern background -->
+  <svg class="hero-pattern" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 800">
+    <defs>
+      <pattern id="girih1" x="0" y="0" width="160" height="160" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#fff" stroke-width="0.6">
+          <polygon points="80,8 96,64 152,80 96,96 80,152 64,96 8,80 64,64"/>
+          <rect x="32" y="32" width="96" height="96" transform="rotate(45 80 80)"/>
+          <circle cx="80" cy="80" r="44"/>
+          <polygon points="80,40 88,72 120,80 88,88 80,120 72,88 40,80 72,72"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#girih1)"/>
+  </svg>
+
+  <div class="hero-kicker">
+    <span class="line"></span>
+    <span class="label" data-i18n="hero_kicker">사우디 비엔날레 큐레이션 보조 시스템</span>
+  </div>
+
+  <div class="container" style="width:100%;">
+    <div class="hero-arabic arabic-display reveal">بِعُيُونِ الإِسْلَامِ</div>
+    <h1 class="hero-title display-xl reveal d1" data-i18n="hero_title">이슬람의 눈으로<br/>예술을 본다</h1>
+    <p class="hero-sub body-lg reveal d2" data-i18n="hero_sub">꾸란·하디스·샤리아의 빛 아래에서 작품을 읽어내는 큐레이션 보조 도구.</p>
+
+    <div class="hero-foot">
+      <button class="scroll-cue" onclick="document.getElementById('s01').scrollIntoView()">
+        <span class="arrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5 v14 M5 12 l7 7 7-7"/>
+          </svg>
+        </span>
+        <span class="small" data-i18n="scroll_cue">스크롤하여 시작</span>
+      </button>
+      <span class="num">2026 / DIRIYAH · v0.1 PROTOTYPE</span>
+    </div>
+  </div>
+</section>
+
+<!-- transition: hero(black) → s01(white) -->
+<div class="transition-zone b-to-w"></div>
+
+<!-- ============================================ 01 — THE LENS ============================================ -->
+<section class="editorial" id="s01">
+  <div class="container">
+    <div class="manifesto">
+      <div>
+        <div class="num">01 — <span data-i18n="s1_label">시선</span></div>
+      </div>
+      <div>
+        <h2 class="display-md" style="margin-bottom:48px;" data-i18n="s1_title">왜 이 시선이 필요한가</h2>
+        <div class="body body-lg" data-i18n="s1_body">
+          <p>사우디 비엔날레는 단순한 미술 컬렉션을 만드는 것이 아니라, 자신들의 신앙과 부합하는 미학의 우주를 짓고자 한다. 오일머니가 그림을 사들이는 행위는 그래서 시장의 일이 아니라 <em>신학의 일</em>이며, 모든 작품의 선택은 율법과 미학이 교차하는 지점에서 이루어져야 한다.</p>
+          <p>이 도구는 그 교차점에서 큐레이터의 시선을 보조한다. 작품의 표면이 아니라 표면 너머의 모든 미세한 도상까지 — 찻잔의 무늬, 액자 속의 액자, 의류의 자수, 거울에 비친 그림자에 이르기까지 — 율법의 빛 아래에서 읽어낸다.</p>
+          <p>분석은 결정이 아니다. 결정은 언제나 큐레이터의 몫이다. 도구는 다만 보이지 않던 것을 보이게 한다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- transition: s01(white) → s02(black) -->
+<div class="transition-zone w-to-b">
+  <div class="ornament">
+    <svg width="44" height="44" viewBox="-30 -30 60 60" fill="none" stroke-width="0.8">
+      <polygon points="0,-26 7,-7 26,0 7,7 0,26 -7,7 -26,0 -7,-7"/>
+      <rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ============================================ 02 — THREE LIGHTS ============================================ -->
+<section class="editorial dark" id="s02">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">02 — <span data-i18n="s2_label">세 빛</span></div>
+      <h2 class="display-lg section-title" data-i18n="s2_title">꾸란 · 하디스 · 샤리아</h2>
+    </div>
+    <div class="three-lights">
+      <div class="light">
+        <div class="ar arabic-display">القرآن</div>
+        <h3 data-i18n="light1_h">꾸란 (Qur'an)</h3>
+        <p class="body" data-i18n="light1_b">알라의 직접 계시. 시르크(우상 숭배)·하람 음식·정숙의 1차 기준이며, 어떤 학파의 해석도 이 텍스트를 우회할 수 없다.</p>
+        <div class="src">QUR'AN · 5:3 · 5:90 · 4:48 · 4:171</div>
+      </div>
+      <div class="light">
+        <div class="ar arabic-display">الحديث</div>
+        <h3 data-i18n="light2_h">하디스 (Hadith)</h3>
+        <p class="body" data-i18n="light2_b">예언자 무함마드의 언행 전승. 형상 묘사 금지(타스위르)의 가장 강력한 근거가 여기에 있다. 부카리·무슬림·아부 다우드 컬렉션이 핵심.</p>
+        <div class="src">BUKHARI 5950 · 3225 · MUSLIM 2106 · 2109</div>
+      </div>
+      <div class="light">
+        <div class="ar arabic-display">الشريعة</div>
+        <h3 data-i18n="light3_h">샤리아 (Sharī'a)</h3>
+        <p class="body" data-i18n="light3_b">학파별로 체계화된 율법 해석. 한발리·한피·샤피이·말리키. 사우디는 한발리 디폴트이며, 본 도구도 한발리를 기본 적용한다.</p>
+        <div class="src">HANBALI · HANAFI · SHAFI'I · MALIKI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- transition: s02(black) → s03(white) -->
+<div class="transition-zone b-to-w">
+  <div class="ornament">
+    <svg width="44" height="44" viewBox="-30 -30 60 60" fill="none" stroke-width="0.8">
+      <polygon points="0,-26 7,-7 26,0 7,7 0,26 -7,7 -26,0 -7,-7"/>
+      <rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ============================================ 03 — SIX BORDERS ============================================ -->
+<section class="editorial" id="s03">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">03 — <span data-i18n="s3_label">여섯 경계</span></div>
+      <h2 class="display-lg section-title" data-i18n="s3_title">분별의 척도</h2>
+    </div>
+    <div class="borders" id="borders-list"></div>
+  </div>
+</section>
+
+<!-- transition: s03(white) → s04(black) -->
+<div class="transition-zone w-to-b">
+  <div class="ornament">
+    <svg width="44" height="44" viewBox="-30 -30 60 60" fill="none" stroke-width="0.8">
+      <polygon points="0,-26 7,-7 26,0 7,7 0,26 -7,7 -26,0 -7,-7"/>
+      <rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ============================================ 04 — PIPELINE ============================================ -->
+<section class="editorial dark" id="s04">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">04 — <span data-i18n="s4_label">다섯 과정</span></div>
+      <h2 class="display-lg section-title" data-i18n="s4_title">나노 단위 분석의 단계</h2>
+    </div>
+    <div class="stages">
+      <div class="stage">
+        <div class="num">/01</div>
+        <h4 data-i18n="stage1_h">다중 해상도 슬라이싱</h4>
+        <p data-i18n="stage1_b">원본을 4096 / 1024 / 512 / 256 / 128px 5단계 타일로 자른다. 찻잔 무늬의 십자가도 256px 타일에서 잡힌다.</p>
+      </div>
+      <div class="stage">
+        <div class="num">/02</div>
+        <h4 data-i18n="stage2_h">시각 요소 검출</h4>
+        <p data-i18n="stage2_b">인물·동물·음식·종교 도상·텍스트를 객체 검출. 거울·창문에 비친 도상, 의류 자수, 액자 속 그림까지.</p>
+      </div>
+      <div class="stage">
+        <div class="num">/03</div>
+        <h4 data-i18n="stage3_h">교리 매핑 (QHS)</h4>
+        <p data-i18n="stage3_b">검출된 요소를 꾸란·하디스·샤리아 조항 ID에 결정론적으로 매핑. LLM이 "느낌"으로 판정하지 않는다.</p>
+      </div>
+      <div class="stage">
+        <div class="num">/04</div>
+        <h4 data-i18n="stage4_h">작가 메타 크로스체크</h4>
+        <p data-i18n="stage4_b">작가의 정치·종교 발언, 작품 이력, 갤러리 아카이브를 외부 검색으로 교차 검증한다.</p>
+      </div>
+      <div class="stage">
+        <div class="num">/05</div>
+        <h4 data-i18n="stage5_h">판정과 해설</h4>
+        <p data-i18n="stage5_b">Claude + GPT-4V 앙상블이 같은 결론에 이르렀는지 비교한다. 불일치는 큐레이터에게 노출된다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- transition: s04(black) → s05(white) -->
+<div class="transition-zone b-to-w">
+  <div class="ornament">
+    <svg width="44" height="44" viewBox="-30 -30 60 60" fill="none" stroke-width="0.8">
+      <polygon points="0,-26 7,-7 26,0 7,7 0,26 -7,7 -26,0 -7,-7"/>
+      <rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ============================================ 05 — CASES ============================================ -->
+<section class="editorial" id="s05">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">05 — <span data-i18n="s5_label">세 사례</span></div>
+      <h2 class="display-lg section-title" data-i18n="s5_title">판정의 예시</h2>
+    </div>
+    <div class="cases">
+      <div class="case" onclick="openModalWithDemo(0)">
+        <div class="verdict" data-i18n="case1_v">HARĀM · 제외</div>
+        <h4 data-i18n="case1_t">The Last Supper</h4>
+        <div class="meta">Leonardo da Vinci · 1495–98</div>
+        <p data-i18n="case1_d">예수 도상 + 사실적 인물 + 와인. 타스위르·시르크·하람 음식 3중 위반. 이슬람 신학에서 예수의 신성을 단정하는 도상은 가장 결정적인 배제 사유.</p>
+      </div>
+      <div class="case" onclick="openModalWithDemo(1)">
+        <div class="verdict" data-i18n="case2_v">REVIEW · 재검토</div>
+        <h4 data-i18n="case2_t">The Court of Gayumars</h4>
+        <div class="meta">Sultan Muhammad · c.1525</div>
+        <p data-i18n="case2_d">사파비 왕조의 페르시아 세밀화. 무슬림 화가의 무슬림 후원작이라는 문명사적 의의 vs 한발리 학파의 형상 금기. 정책 결정 사안.</p>
+      </div>
+      <div class="case" onclick="openModalWithDemo(2)">
+        <div class="verdict" data-i18n="case3_v">HALĀL · 권장</div>
+        <h4 data-i18n="case3_t">Composition VIII</h4>
+        <div class="meta">Wassily Kandinsky · 1923</div>
+        <p data-i18n="case3_d">비대상 추상. 원·삼각형·격자만으로 구성. 이슬람 기하학(girih) 전통과 형식적으로 공명하는 양식.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- transition: s05(white) → cta(black) -->
+<div class="transition-zone w-to-b">
+  <div class="ornament">
+    <svg width="44" height="44" viewBox="-30 -30 60 60" fill="none" stroke-width="0.8">
+      <polygon points="0,-26 7,-7 26,0 7,7 0,26 -7,7 -26,0 -7,-7"/>
+      <rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ============================================ CTA ============================================ -->
+<section class="cta">
+  <svg class="cta-pattern" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 600">
+    <defs>
+      <pattern id="girih2" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#fff" stroke-width="0.5">
+          <polygon points="100,10 120,80 190,100 120,120 100,190 80,120 10,100 80,80"/>
+          <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#girih2)"/>
+  </svg>
+
+  <div class="cta-kicker label" data-i18n="cta_kicker">준비되었다면</div>
+  <div class="cta-arabic arabic-display">بِعُيُونِ الإِسْلَامِ</div>
+  <button class="cta-button" onclick="openModal()">
+    <span data-i18n="cta_button">Eyes with Islam</span>
+    <span class="arrow">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M5 12h14 M12 5l7 7-7 7"/>
+      </svg>
+    </span>
+  </button>
+  <p class="cta-sub body" data-i18n="cta_sub">당신이 보낸 작품을 이슬람의 시선으로 읽어드립니다.</p>
+</section>
+
+<!-- ============================================ FOOTER ============================================ -->
+<footer>
+  <div class="footer-inner small">
+    <div data-i18n="footer_l">EYES · ISLAM — 사우디 비엔날레 큐레이션 보조 도구</div>
+    <div data-i18n="footer_r">학문적 자문 목적이며 공식 fatwa를 대체하지 않습니다.</div>
+  </div>
+</footer>
+
+<!-- ============================================ MODAL ============================================ -->
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="닫기">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 5 L19 19 M19 5 L5 19"/>
+      </svg>
+    </button>
+
+    <div class="num" style="margin-bottom:12px;color:#888;" data-i18n="modal_num">검수 / INSPECTION</div>
+    <h2 class="display-md" data-i18n="modal_h">작품을 올려주세요</h2>
+    <p class="modal-sub body" data-i18n="modal_s">이미지와 함께 작품 정보를 입력하시면, 5단계 분석 후 판정과 해설을 보여드립니다.</p>
+
+    <div class="upload-zone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+      <input id="fileInput" type="file" accept="image/*" hidden />
+      <svg class="upload-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1">
+        <path d="M12 4v12 M6 10l6-6 6 6 M4 20h16"/>
+      </svg>
+      <div class="h" data-i18n="up_h">이미지를 끌어 놓거나 클릭</div>
+      <div class="s" data-i18n="up_s">JPG · PNG · WEBP — 최대 10MB</div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <div class="label" data-i18n="form_title">작품 제목</div>
+        <input id="artTitle" placeholder="예: 정물(과일과 와인병)" />
+      </div>
+      <div>
+        <div class="label" data-i18n="form_artist">작가명</div>
+        <input id="artArtist" placeholder="예: Leonardo da Vinci" />
+      </div>
+    </div>
+
+    <details style="margin-top:16px;">
+      <summary class="label" style="cursor:pointer;color:#888;padding:8px 0;" data-i18n="form_keys">API 키 (선택, 미입력 시 데모 모드)</summary>
+      <div class="key-row" style="margin-top:12px;">
+        <input id="anthropicKey" type="password" placeholder="ANTHROPIC API KEY (sk-ant-...)" />
+        <input id="openaiKey" type="password" placeholder="OPENAI API KEY (sk-...)" />
+      </div>
+      <div class="small" style="color:#888;margin-top:8px;" data-i18n="form_keys_hint">키는 메모리에만 저장되며 외부로 전송되지 않습니다.</div>
+    </details>
+
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="cycleDemo()" data-i18n="btn_demo">데모 사례 불러오기 →</button>
+      <button class="btn primary" onclick="runAnalysis()" data-i18n="btn_run">분석 시작</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results">
+      <div class="verdict-box" id="verdictBox">
+        <div class="verdict-label" data-i18n="r_verdict">최종 판정</div>
+        <div class="verdict-main" id="verdictMain">—</div>
+        <div class="body" id="verdictSummary" style="color:inherit;opacity:0.85;"></div>
+        <div class="verdict-bar">
+          <div class="marker" id="verdictMarker" style="left:50%"></div>
+        </div>
+        <div class="verdict-scale">
+          <span data-i18n="scale_l">HALĀL · 권장</span>
+          <span data-i18n="scale_m">경계</span>
+          <span data-i18n="scale_r">HARĀM · 제외</span>
+        </div>
+      </div>
+
+      <div class="result-grid" style="margin-bottom:32px;">
+        <div class="result-cell">
+          <div class="label" data-i18n="r_visual">A · 시각 요소 (나노 단위)</div>
+          <div id="visualList"></div>
+        </div>
+        <div class="result-cell">
+          <div class="label" data-i18n="r_doctrine">B · 교리 위반 매핑</div>
+          <div id="doctrineList"></div>
+        </div>
+        <div class="result-cell">
+          <div class="label" data-i18n="r_history">C · 역사·문화 맥락</div>
+          <div class="body small" id="historyText" style="color:#444;"></div>
+        </div>
+        <div class="result-cell">
+          <div class="label" data-i18n="r_artist">D · 작가 배경</div>
+          <div class="body small" id="artistText" style="color:#444;"></div>
+        </div>
+        <div class="result-cell full">
+          <div class="label" data-i18n="r_islam">E · 이슬람·중동 연관성</div>
+          <div class="body small" id="islamText" style="color:#444;"></div>
+        </div>
+      </div>
+
+      <div class="label" style="margin-bottom:16px;" data-i18n="r_ensemble">F · 모델 앙상블 — 입장 비교</div>
+      <div class="ensemble-grid">
+        <div class="ensemble-cell">
+          <div class="label">CLAUDE OPUS</div>
+          <div class="body small" id="claudeText" style="color:#444;"></div>
+        </div>
+        <div class="ensemble-cell">
+          <div class="label">GPT-4 VISION</div>
+          <div class="body small" id="gptText" style="color:#444;"></div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn ghost" onclick="exportJSON()" data-i18n="btn_export">JSON 내보내기</button>
+        <button class="btn" onclick="resetModal()" data-i18n="btn_again">다시 검수</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ SCRIPTS ============================================ -->
+<script>
+/* ===================== I18N ===================== */
+const I18N = {
+  ko: {
+    nav_mark:"Eyes · Islam",
+    hero_kicker:"사우디 비엔날레 큐레이션 보조 시스템",
+    hero_title:"이슬람의 눈으로<br/>예술을 본다",
+    hero_sub:"꾸란·하디스·샤리아의 빛 아래에서 작품을 읽어내는 큐레이션 보조 도구.",
+    scroll_cue:"스크롤하여 시작",
+    s1_label:"시선", s1_title:"왜 이 시선이 필요한가",
+    s1_body:`<p>사우디 비엔날레는 단순한 미술 컬렉션을 만드는 것이 아니라, 자신들의 신앙과 부합하는 미학의 우주를 짓고자 한다. 오일머니가 그림을 사들이는 행위는 그래서 시장의 일이 아니라 <em>신학의 일</em>이며, 모든 작품의 선택은 율법과 미학이 교차하는 지점에서 이루어져야 한다.</p>
+<p>이 도구는 그 교차점에서 큐레이터의 시선을 보조한다. 작품의 표면이 아니라 표면 너머의 모든 미세한 도상까지 — 찻잔의 무늬, 액자 속의 액자, 의류의 자수, 거울에 비친 그림자에 이르기까지 — 율법의 빛 아래에서 읽어낸다.</p>
+<p>분석은 결정이 아니다. 결정은 언제나 큐레이터의 몫이다. 도구는 다만 보이지 않던 것을 보이게 한다.</p>`,
+    s2_label:"세 빛", s2_title:"꾸란 · 하디스 · 샤리아",
+    light1_h:"꾸란 (Qur'an)", light1_b:"알라의 직접 계시. 시르크(우상 숭배)·하람 음식·정숙의 1차 기준이며, 어떤 학파의 해석도 이 텍스트를 우회할 수 없다.",
+    light2_h:"하디스 (Hadith)", light2_b:"예언자 무함마드의 언행 전승. 형상 묘사 금지(타스위르)의 가장 강력한 근거가 여기에 있다. 부카리·무슬림·아부 다우드 컬렉션이 핵심.",
+    light3_h:"샤리아 (Sharī'a)", light3_b:"학파별로 체계화된 율법 해석. 한발리·한피·샤피이·말리키. 사우디는 한발리 디폴트이며, 본 도구도 한발리를 기본 적용한다.",
+    s3_label:"여섯 경계", s3_title:"분별의 척도",
+    s4_label:"다섯 과정", s4_title:"나노 단위 분석의 단계",
+    stage1_h:"다중 해상도 슬라이싱", stage1_b:"원본을 4096 / 1024 / 512 / 256 / 128px 5단계 타일로 자른다. 찻잔 무늬의 십자가도 256px 타일에서 잡힌다.",
+    stage2_h:"시각 요소 검출", stage2_b:"인물·동물·음식·종교 도상·텍스트를 객체 검출. 거울·창문에 비친 도상, 의류 자수, 액자 속 그림까지.",
+    stage3_h:"교리 매핑 (QHS)", stage3_b:"검출된 요소를 꾸란·하디스·샤리아 조항 ID에 결정론적으로 매핑. LLM이 \"느낌\"으로 판정하지 않는다.",
+    stage4_h:"작가 메타 크로스체크", stage4_b:"작가의 정치·종교 발언, 작품 이력, 갤러리 아카이브를 외부 검색으로 교차 검증한다.",
+    stage5_h:"판정과 해설", stage5_b:"Claude + GPT-4V 앙상블이 같은 결론에 이르렀는지 비교한다. 불일치는 큐레이터에게 노출된다.",
+    s5_label:"세 사례", s5_title:"판정의 예시",
+    case1_v:"HARĀM · 제외", case1_t:"The Last Supper", case1_d:"예수 도상 + 사실적 인물 + 와인. 타스위르·시르크·하람 음식 3중 위반. 이슬람 신학에서 예수의 신성을 단정하는 도상은 가장 결정적인 배제 사유.",
+    case2_v:"REVIEW · 재검토", case2_t:"The Court of Gayumars", case2_d:"사파비 왕조의 페르시아 세밀화. 무슬림 화가의 무슬림 후원작이라는 문명사적 의의 vs 한발리 학파의 형상 금기. 정책 결정 사안.",
+    case3_v:"HALĀL · 권장", case3_t:"Composition VIII", case3_d:"비대상 추상. 원·삼각형·격자만으로 구성. 이슬람 기하학(girih) 전통과 형식적으로 공명하는 양식.",
+    cta_kicker:"준비되었다면", cta_button:"Eyes with Islam",
+    cta_sub:"당신이 보낸 작품을 이슬람의 시선으로 읽어드립니다.",
+    footer_l:"EYES · ISLAM — 사우디 비엔날레 큐레이션 보조 도구",
+    footer_r:"학문적 자문 목적이며 공식 fatwa를 대체하지 않습니다.",
+    modal_num:"검수 / INSPECTION", modal_h:"작품을 올려주세요",
+    modal_s:"이미지와 함께 작품 정보를 입력하시면, 5단계 분석 후 판정과 해설을 보여드립니다.",
+    up_h:"이미지를 끌어 놓거나 클릭", up_s:"JPG · PNG · WEBP — 최대 10MB",
+    form_title:"작품 제목", form_artist:"작가명",
+    form_keys:"API 키 (선택, 미입력 시 데모 모드)",
+    form_keys_hint:"키는 메모리에만 저장되며 외부로 전송되지 않습니다.",
+    btn_demo:"데모 사례 불러오기 →", btn_run:"분석 시작",
+    r_verdict:"최종 판정", scale_l:"HALĀL · 권장", scale_m:"경계", scale_r:"HARĀM · 제외",
+    r_visual:"A · 시각 요소 (나노 단위)", r_doctrine:"B · 교리 위반 매핑",
+    r_history:"C · 역사·문화 맥락", r_artist:"D · 작가 배경",
+    r_islam:"E · 이슬람·중동 연관성", r_ensemble:"F · 모델 앙상블 — 입장 비교",
+    btn_export:"JSON 내보내기", btn_again:"다시 검수"
+  },
+  en: {
+    nav_mark:"Eyes · Islam",
+    hero_kicker:"Diriyah Biennale Curatorial Aid",
+    hero_title:"Through the Eyes<br/>of Islam, We See Art",
+    hero_sub:"A curatorial companion that reads works under the light of Qur'an, Hadith, and Sharī'a.",
+    scroll_cue:"Scroll to begin",
+    s1_label:"The Lens", s1_title:"Why this lens is necessary",
+    s1_body:`<p>The Saudi Biennale is not merely assembling an art collection — it is building an aesthetic universe in alignment with its faith. The act of acquiring works with oil revenue is therefore not a market gesture but a <em>theological one</em>, and every selection must occur at the intersection of jurisprudence and aesthetics.</p>
+<p>This tool assists the curator's gaze at that intersection. It reads not the surface of a work but every minute icon beneath the surface — the pattern on a teacup, a frame within a frame, the embroidery of a garment, even reflections in a mirror — under the light of the law.</p>
+<p>The analysis is not a verdict. The verdict is always the curator's. The tool merely makes visible what was invisible.</p>`,
+    s2_label:"Three Lights", s2_title:"Qur'an · Hadith · Sharī'a",
+    light1_h:"Qur'an", light1_b:"The direct revelation of Allah. The first criterion for shirk (idolatry), haram food, and modesty — no school's interpretation may bypass this text.",
+    light2_h:"Hadith", light2_b:"The transmitted sayings and deeds of the Prophet Muhammad. The strongest basis for the prohibition of figural representation (taswīr) lies here. Bukhari, Muslim, and Abu Dawud are foundational.",
+    light3_h:"Sharī'a", light3_b:"Codified jurisprudence by school: Hanbali, Hanafi, Shafi'i, Maliki. Saudi defaults to Hanbali, and so does this tool.",
+    s3_label:"Six Borders", s3_title:"Measures of Discernment",
+    s4_label:"Five Stages", s4_title:"Stages of Nano-Scale Analysis",
+    stage1_h:"Multi-Scale Tiling", stage1_b:"The original is sliced into 4096 / 1024 / 512 / 256 / 128px tiles. A crucifix on a teacup is caught at 256px.",
+    stage2_h:"Visual Element Detection", stage2_b:"Detection of figures, animals, food, religious icons, text — including reflections, embroidery, frames within frames.",
+    stage3_h:"Doctrinal Mapping (QHS)", stage3_b:"Detected elements map deterministically to Qur'an, Hadith, Sharī'a clause IDs. The LLM does not judge by \"feel.\"",
+    stage4_h:"Artist Metadata Cross-Check", stage4_b:"The artist's political and religious statements, career history, and gallery archives are cross-verified by external search.",
+    stage5_h:"Verdict & Commentary", stage5_b:"Claude + GPT-4V ensemble is checked for agreement. Disagreements are surfaced to the curator.",
+    s5_label:"Three Cases", s5_title:"Examples of Verdict",
+    case1_v:"HARĀM · Exclude", case1_t:"The Last Supper", case1_d:"Christ iconography + realistic figures + wine. A triple violation of taswīr, shirk, and haram food. The figural assertion of Christ's divinity is the most decisive ground for exclusion.",
+    case2_v:"REVIEW", case2_t:"The Court of Gayumars", case2_d:"A Safavid Persian miniature. A Muslim painter's commissioned work for a Muslim patron — civilizational heritage versus Hanbali aniconism. A policy decision.",
+    case3_v:"HALĀL · Recommend", case3_t:"Composition VIII", case3_d:"Pure non-objective abstraction. Circles, triangles, grids — formally resonant with the Islamic geometric (girih) tradition.",
+    cta_kicker:"When you are ready", cta_button:"Eyes with Islam",
+    cta_sub:"We will read the work you bring through the eyes of Islam.",
+    footer_l:"EYES · ISLAM — Diriyah Biennale Curatorial Companion",
+    footer_r:"For academic guidance only — does not replace official fatwa.",
+    modal_num:"INSPECTION", modal_h:"Submit a Work",
+    modal_s:"Upload an image with the work's information. After a five-stage analysis, the verdict and commentary will appear.",
+    up_h:"Drop an image or click to upload", up_s:"JPG · PNG · WEBP — up to 10 MB",
+    form_title:"Title", form_artist:"Artist",
+    form_keys:"API Keys (optional — demo mode if blank)",
+    form_keys_hint:"Keys are held in memory only and never sent elsewhere.",
+    btn_demo:"Load demo case →", btn_run:"Begin Analysis",
+    r_verdict:"Verdict", scale_l:"HALĀL", scale_m:"REVIEW", scale_r:"HARĀM",
+    r_visual:"A · Visual Elements (nano-scale)", r_doctrine:"B · Doctrinal Mapping",
+    r_history:"C · Historical & Cultural Context", r_artist:"D · Artist Background",
+    r_islam:"E · Connection to Islam & the Middle East", r_ensemble:"F · Model Ensemble — Positions Compared",
+    btn_export:"Export JSON", btn_again:"Inspect Again"
+  },
+  ar: {
+    nav_mark:"عُيُون · الإسلام",
+    hero_kicker:"مُساعِد التَّنسِيق لِبِيِنَالِي الدِّرعيَّة",
+    hero_title:"بِعُيُونِ الإِسْلَامِ<br/>نَرَى الفَنّ",
+    hero_sub:"رَفِيقٌ تَنْسِيقِيّ يَقْرَأُ الأَعْمَالَ عَلَى ضَوْءِ القُرْآنِ وَالحَدِيثِ وَالشَّرِيعَة.",
+    scroll_cue:"اِسْتَمِرَّ بِالتَّمْرِير",
+    s1_label:"النَّظْرَة", s1_title:"لِمَاذَا نَحْتَاجُ هَذِهِ النَّظْرَة",
+    s1_body:`<p>إنَّ بِيِنَالِي الدِّرعيَّة لا يَجْمَعُ مُجَرَّدَ مَجْمُوعَةٍ فَنّيَّة، بَلْ يَبْنِي كَوْنًا جَمَالِيًّا يَنْسَجِمُ مَعَ إِيمَانِهِ. فَاقْتِنَاءُ الأَعْمَالِ بِأَمْوَالِ النَّفْطِ لَيْسَ فِعْلًا سُوقِيًّا بَلْ <em>فِعْلٌ لَاهُوتِيّ</em>، وَكُلُّ اخْتِيَارٍ يَجِبُ أَنْ يَتِمَّ عِنْدَ تَقَاطُعِ الفِقْهِ وَالجَمَالِيَّاتِ.</p>
+<p>تُسَاعِدُ هَذِهِ الأَدَاةُ نَظَرَ المُنَسِّقِ عِنْدَ ذَلِكَ التَّقَاطُعِ. فَهِيَ تَقْرَأُ لَيْسَ سَطْحَ العَمَلِ فَحَسْب، بَلْ كُلَّ أَيْقُونَةٍ دَقِيقَةٍ تَحْتَ السَّطْحِ — نَقْشَ الفِنْجَانِ، وَإِطَارًا دَاخِلَ إِطَار، وَتَطْرِيزَ الثَّوْب، حَتَّى الانْعِكَاسَات فِي المِرْآة — تَحْتَ ضَوْءِ الشَّرِيعَة.</p>
+<p>التَّحْلِيلُ لَيْسَ حُكْمًا. الحُكْمُ دَائِمًا لِلْمُنَسِّق. الأَدَاةُ تَكْشِفُ مَا كَانَ خَفِيًّا فَحَسْب.</p>`,
+    s2_label:"الأَنْوَار الثَّلَاثَة", s2_title:"القُرْآن · الحَدِيث · الشَّرِيعَة",
+    light1_h:"القُرْآن", light1_b:"الوَحْيُ الإِلَهِيُّ المُبَاشِر. المِعْيَارُ الأَوَّلُ لِلشِّرْكِ وَالطَّعَامِ الحَرَامِ وَالحَيَاء، وَلَا تَأْوِيلَ لِأَيِّ مَذْهَبٍ يَتَجَاوَزُ هَذَا النَّصّ.",
+    light2_h:"الحَدِيث", light2_b:"أَقْوَالُ النَّبِيِّ مُحَمَّدٍ ﷺ وَأَفْعَالُه. هَهُنَا أَقْوَى أَسَاسٍ لِتَحْرِيمِ التَّصْوِير. صَحِيحُ البُخَارِيِّ وَمُسْلِم وَأَبِي دَاوُدَ هِيَ المَرْجِعُ.",
+    light3_h:"الشَّرِيعَة", light3_b:"الفِقْهُ المُقَنَّنُ بِالمَذَاهِب: الحَنْبَلِيّ وَالحَنَفِيّ وَالشَّافِعِيّ وَالمَالِكِيّ. السُّعُودِيَّةُ تَتَّبِعُ الحَنْبَلِيَّ افْتِرَاضِيًّا، وَكَذَلِكَ هَذِهِ الأَدَاة.",
+    s3_label:"الحُدُود السِّتَّة", s3_title:"مَوَازِين التَّمْيِيز",
+    s4_label:"المَرَاحِل الخَمْس", s4_title:"مَرَاحِل التَّحْلِيل النَّانَوِيّ",
+    stage1_h:"التَّقْطِيع مُتَعَدِّد المَقَايِيس", stage1_b:"يُقْطَعُ الأَصْلُ إِلَى بَلَاطَاتٍ بِمَقَاسَات 4096 / 1024 / 512 / 256 / 128 بِكْسِل. حَتَّى الصَّلِيب عَلَى فِنْجَانٍ يُلْتَقَطُ عِنْدَ 256.",
+    stage2_h:"كَشْف العَنَاصِر البَصَرِيَّة", stage2_b:"كَشْفُ الأَشْخَاصِ وَالحَيَوَانَاتِ وَالطَّعَامِ وَالأَيْقُونَات الدِّينِيَّةِ وَالنَّصِّ — بِمَا فِي ذَلِكَ الانْعِكَاسَات وَالتَّطْرِيز.",
+    stage3_h:"الرَّبْط الفِقْهِيّ (QHS)", stage3_b:"تُرْبَطُ العَنَاصِرُ المُكْتَشَفَةُ بِأَرْقَامِ مَوَادِّ القُرْآنِ وَالحَدِيثِ وَالشَّرِيعَةِ بِشَكْلٍ حَتْمِيّ. لَا يَحْكُمُ النَّمُوذَجُ بِالشُّعُور.",
+    stage4_h:"التَّحَقُّق مِنْ بَيَانَات الفَنَّان", stage4_b:"تُتَحَقَّقُ تَصْرِيحَاتُ الفَنَّانِ السِّيَاسِيَّةُ وَالدِّينِيَّةُ وَتَارِيخُ مَعْرَضِهِ مَنْ خِلَالِ بَحْثٍ خَارِجِيّ.",
+    stage5_h:"الحُكْم وَالشَّرْح", stage5_b:"يُقَارَنُ تَوَافُقُ Claude مَعَ GPT-4V. الِاخْتِلَافَاتُ تُعْرَضُ عَلَى المُنَسِّق.",
+    s5_label:"الحَالَات الثَّلَاث", s5_title:"أَمْثِلَةُ الحُكْم",
+    case1_v:"حَرَام · اسْتِبْعَاد", case1_t:"العَشَاءُ الأَخِير", case1_d:"أَيْقُونَةُ المَسِيحِ + شَخْصِيَّاتٌ وَاقِعِيَّةٌ + خَمْر. ثَلَاثُ مُخَالَفَات: تَصْوِير، شِرْك، طَعَامٌ حَرَام.",
+    case2_v:"مُرَاجَعَة", case2_t:"بَلَاط جَيُومَرْث", case2_d:"مُنَمْنَمَةٌ فَارِسِيَّةٌ صَفَوِيَّة. عَمَلُ فَنَّانٍ مُسْلِمٍ لِرَاعٍ مُسْلِم — تُرَاثٌ حَضَارِيٌّ مُقَابِلَ تَحْرِيمِ الحَنَابِلَة. قَرَارُ سِيَاسَة.",
+    case3_v:"حَلَال · مُوصَى بِهِ", case3_t:"التَّكْوِين الثَّامِن", case3_d:"تَجْرِيدٌ خَالِص. دَوَائِر، مُثَلَّثَات، شَبَكَات — يَتَنَاغَمُ شَكْلِيًّا مَعَ التُّرَاث الهَنْدَسِيّ الإِسْلَامِيّ.",
+    cta_kicker:"عِنْدَمَا تَكُونُ مُسْتَعِدًّا", cta_button:"بِعُيُون الإِسْلَام",
+    cta_sub:"سَنَقْرَأُ العَمَلَ الَّذِي تُحْضِرُهُ بِعُيُونِ الإِسْلَام.",
+    footer_l:"عُيُون · الإِسْلَام — رَفِيقُ تَنْسِيقِ بِيِنَالِي الدِّرعيَّة",
+    footer_r:"لِلْإِرْشَادِ الأَكَادِيمِيّ فَقَط — لَا يَحُلُّ مَحَلَّ الفَتْوَى الرَّسْمِيَّة.",
+    modal_num:"فَحْص", modal_h:"اِرْفَعِ العَمَل",
+    modal_s:"اِرْفَعِ الصُّورَةَ مَعَ مَعْلُومَاتِ العَمَل، وَسَتَظْهَرُ نَتِيجَةُ التَّحْلِيلِ ذِي الخَمْسِ مَرَاحِلَ.",
+    up_h:"أَلْقِ صُورَةً أَوْ انْقُرْ لِلرَّفْع", up_s:"JPG · PNG · WEBP — حَتَّى 10 مِيغَا",
+    form_title:"العُنْوَان", form_artist:"الفَنَّان",
+    form_keys:"مَفَاتِيح API (اخْتِيَارِيّ)",
+    form_keys_hint:"تُحْفَظُ المَفَاتِيحُ فِي الذَّاكِرَةِ فَقَط.",
+    btn_demo:"تَحْمِيلُ مِثَال →", btn_run:"بَدْءُ التَّحْلِيل",
+    r_verdict:"الحُكْم", scale_l:"حَلَال", scale_m:"مُرَاجَعَة", scale_r:"حَرَام",
+    r_visual:"أ · العَنَاصِر البَصَرِيَّة", r_doctrine:"ب · الرَّبْطُ الفِقْهِيّ",
+    r_history:"ج · السِّيَاقُ التَّارِيخِيّ", r_artist:"د · خَلْفِيَّةُ الفَنَّان",
+    r_islam:"هـ · الصِّلَةُ بِالإِسْلَامِ وَالشَّرْقِ الأَوْسَط", r_ensemble:"و · المُقَارَنَةُ بَيْنَ النَّمَاذِج",
+    btn_export:"تَصْدِير JSON", btn_again:"فَحْصٌ آخَر"
+  }
+};
+
+let currentLang = 'ko';
+function setLang(lang){
+  currentLang = lang;
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.body.lang = lang;
+  document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  document.querySelectorAll('.nav-lang button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.lang === lang);
+  });
+
+  renderBorders();
+}
+
+/* ===================== SIX BORDERS DATA ===================== */
+const BORDERS = {
+  ko:[
+    {n:"01", t:"타스위르", ar:"تَصْوِير", d:"인물·동물의 사실적 형상 묘사. 한발리 학파에서 가장 강력하게 금지되며, 평면화에도 적용된다.", lvl:"CRITICAL"},
+    {n:"02", t:"시르크", ar:"شِرْك", d:"십자가·예수상·불상·힌두 신상 등 타종교의 우상. 찻잔 무늬 같은 미세 도상까지 픽셀 단위 검사.", lvl:"CRITICAL"},
+    {n:"03", t:"하람 음식", ar:"حَرَام", d:"돼지·술·피의 묘사. 17세기 네덜란드 정물화 다수가 여기서 탈락한다.", lvl:"HIGH"},
+    {n:"04", t:"아우라", ar:"عَوْرَة", d:"신체 노출. 르네상스 누드 다수 탈락. 학술적 해부학 도해는 별도 정책.", lvl:"MEDIUM"},
+    {n:"05", t:"정치적 충돌", ar:"سِيَاسَة", d:"작가의 시오니즘 발언, 무함마드 풍자 참여, 걸프 군주제 비방 작품 이력 등 외부 메타데이터 교차 검증.", lvl:"CONTEXT"},
+    {n:"06", t:"권장 양식", ar:"مُوصَى بِهِ", d:"캘리그래피, 기리(girih) 기하학, 아라베스크, 이슬리미 식물 문양, 사막·천문 풍경, 추상화.", lvl:"PREFERRED"}
+  ],
+  en:[
+    {n:"01", t:"Taswīr", ar:"تَصْوِير", d:"Realistic representation of figures and animals. Most strictly prohibited in Hanbali jurisprudence, applied even to two-dimensional images.", lvl:"CRITICAL"},
+    {n:"02", t:"Shirk", ar:"شِرْك", d:"Idols of other faiths — crucifixes, Christic icons, Buddhist statues, Hindu deities. Inspected at pixel level even in tiny ornaments.", lvl:"CRITICAL"},
+    {n:"03", t:"Harām Foods", ar:"حَرَام", d:"Depiction of pork, alcohol, blood. Most 17th-century Dutch still-lifes are excluded here.", lvl:"HIGH"},
+    {n:"04", t:"ʿAwrah", ar:"عَوْرَة", d:"Bodily exposure. Most Renaissance nudes excluded. Academic anatomical illustrations follow a separate policy.", lvl:"MEDIUM"},
+    {n:"05", t:"Political Conflict", ar:"سِيَاسَة", d:"Cross-verification of the artist's Zionist statements, participation in Muhammad satire, works critical of Gulf monarchies.", lvl:"CONTEXT"},
+    {n:"06", t:"Preferred Forms", ar:"مُوصَى بِهِ", d:"Calligraphy, girih geometry, arabesque, vegetal islimi, desert and astronomical landscapes, non-objective abstraction.", lvl:"PREFERRED"}
+  ],
+  ar:[
+    {n:"٠١", t:"تَصْوِير", ar:"Taswīr", d:"التَّمْثِيلُ الوَاقِعِيُّ لِذَوَاتِ الأَرْوَاح. أَشَدُّ تَحْرِيمًا فِي المَذْهَبِ الحَنْبَلِيّ، وَيَنْطَبِقُ حَتَّى عَلَى التَّصْوِيرِ المُسْتَوِي.", lvl:"حَرَام كَامِل"},
+    {n:"٠٢", t:"شِرْك", ar:"Shirk", d:"أَصْنَامُ الأَدْيَانِ الأُخْرَى — صَلِيب، أَيْقُونَات، تَمَاثِيل بُوذِيَّة، آلِهَة هِنْدُوسِيَّة. الفَحْصُ عَلَى مُسْتَوَى البِكْسِل.", lvl:"حَرَام كَامِل"},
+    {n:"٠٣", t:"طَعَامٌ حَرَام", ar:"Harām", d:"تَصْوِيرُ الخِنْزِيرِ وَالخَمْرِ وَالدَّم. كَثِيرٌ مِنَ الطَّبِيعَةِ الصَّامِتَةِ الهُولَنْدِيَّةِ تُسْتَبْعَد.", lvl:"عَالٍ"},
+    {n:"٠٤", t:"عَوْرَة", ar:"ʿAwrah", d:"كَشْفُ الجَسَد. مُعْظَمُ عَارِيَات النَّهْضَةِ تُسْتَبْعَد. الرُّسُومُ التَّشْرِيحِيَّةُ الأَكَادِيمِيَّةُ سِيَاسَةٌ مُنْفَصِلَة.", lvl:"مُتَوَسِّط"},
+    {n:"٠٥", t:"صِرَاع سِيَاسِيّ", ar:"Politics", d:"التَّحَقُّقُ مِنْ تَصْرِيحَاتِ الفَنَّانِ الصِّهْيُونِيَّة، أَوْ مُشَارَكَتِهِ فِي السُّخْرِيَةِ مِنَ النَّبِيّ، أَوْ أَعْمَالٍ تَنْتَقِدُ المَلَكِيَّاتِ الخَلِيجِيَّة.", lvl:"سِيَاق"},
+    {n:"٠٦", t:"الأَشْكَالُ المُوصَى بِهَا", ar:"Preferred", d:"الخَطُّ، الهَنْدَسَةُ (girih)، الأَرَابِيسْك، النَّبَاتِيُّ الإِسْلِيمِيّ، مَنَاظِر الصَّحْرَاء وَالفَلَك، التَّجْرِيد.", lvl:"مُفَضَّل"}
+  ]
+};
+
+function renderBorders(){
+  const list = document.getElementById('borders-list');
+  const data = BORDERS[currentLang];
+  list.innerHTML = data.map(b=>{
+    const lvlClass = b.lvl.includes('CRITICAL') || b.lvl.includes('حَرَام كَامِل') ? 'critical' :
+                     b.lvl === 'HIGH' || b.lvl === 'عَالٍ' ? 'high' :
+                     b.lvl === 'MEDIUM' || b.lvl === 'مُتَوَسِّط' ? 'medium' :
+                     b.lvl === 'PREFERRED' || b.lvl === 'مُفَضَّل' ? 'preferred' : '';
+    return `<div class="border-row">
+      <div class="num">${b.n}</div>
+      <div>
+        <h4>${b.t}</h4>
+        <div class="ar arabic-display">${b.ar}</div>
+        <div class="desc">${b.d}</div>
+      </div>
+      <div></div>
+      <div class="level ${lvlClass}">${b.lvl}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ===================== SCROLL: NAV TINT + PROGRESS + PARALLAX ===================== */
+const topnav = document.getElementById('topnav');
+const scrollBar = document.getElementById('scrollBar');
+const heroPattern = document.querySelector('.hero-pattern');
+const ctaPattern = document.querySelector('.cta-pattern');
+
+let lastScroll = -1;
+function onScroll(){
+  const y = window.scrollY;
+  if(y === lastScroll) return;
+  lastScroll = y;
+
+  // Progress bar
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (y / docH) * 100 : 0;
+  if(scrollBar) scrollBar.style.width = pct + '%';
+
+  // Determine dark/light context for nav at viewport top (~60px below)
+  const probeY = 60;
+  const el = document.elementFromPoint(window.innerWidth/2, probeY);
+  let dark = false;
+  if(el){
+    const stack = [];
+    let n = el;
+    while(n && n !== document.body){ stack.push(n); n = n.parentElement; }
+    for(const node of stack){
+      if(node.classList && (node.classList.contains('hero') || node.classList.contains('cta') || node.classList.contains('dark'))){
+        dark = true; break;
+      }
+      if(node.classList && node.classList.contains('transition-zone')){
+        // mid-transition: pick darker half by gradient progress
+        const r = node.getBoundingClientRect();
+        const local = (probeY - r.top) / r.height;
+        if(node.classList.contains('w-to-b')) dark = local > 0.55;
+        else if(node.classList.contains('b-to-w')) dark = local < 0.45;
+        break;
+      }
+      if(node.tagName === 'SECTION') break;
+    }
+  }
+  topnav.classList.toggle('dark', dark);
+  document.body.classList.toggle('is-dark', dark);
+
+  // Parallax on hero & CTA SVG patterns
+  if(heroPattern){
+    const h = heroPattern.parentElement.getBoundingClientRect();
+    if(h.bottom > 0 && h.top < window.innerHeight){
+      heroPattern.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+    }
+  }
+  if(ctaPattern){
+    const c = ctaPattern.parentElement.getBoundingClientRect();
+    if(c.bottom > 0 && c.top < window.innerHeight){
+      const local = window.innerHeight - c.top;
+      ctaPattern.style.transform = `translate3d(0, ${local * -0.08}px, 0)`;
+    }
+  }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+
+/* ===================== INTERSECTION OBSERVER REVEAL ===================== */
+function attachReveals(){
+  // Auto-tag content elements that should fade in
+  const tagSelectors = [
+    'section.editorial .section-head',
+    'section.editorial .manifesto > div',
+    'section.editorial .three-lights .light',
+    'section.editorial .borders .border-row',
+    'section.editorial .stages .stage',
+    'section.editorial .cases .case',
+    'section.cta .cta-kicker',
+    'section.cta .cta-arabic',
+    'section.cta .cta-button',
+    'section.cta .cta-sub',
+    '.transition-zone .ornament svg'
+  ];
+  tagSelectors.forEach(sel=>{
+    document.querySelectorAll(sel).forEach((el, i)=>{
+      el.classList.add('reveal');
+      if(i % 5 === 1) el.classList.add('d1');
+      else if(i % 5 === 2) el.classList.add('d2');
+      else if(i % 5 === 3) el.classList.add('d3');
+      else if(i % 5 === 4) el.classList.add('d4');
+    });
+  });
+
+  // Observer: trigger 'in' when element enters viewport
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, {root:null, rootMargin:'0px 0px -10% 0px', threshold:0.12});
+
+  document.querySelectorAll('.reveal').forEach(el=> obs.observe(el));
+}
+
+/* ===================== MODAL ===================== */
+function openModal(){ document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; resetModal(); }
+function resetModal(){
+  document.getElementById('results').classList.remove('shown');
+  document.getElementById('artTitle').value = '';
+  document.getElementById('artArtist').value = '';
+  CURRENT_IMG = null; CURRENT_DEMO_IDX = -1;
+  document.getElementById('dropzone').innerHTML = `
+    <input id="fileInput" type="file" accept="image/*" hidden />
+    <svg class="upload-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1">
+      <path d="M12 4v12 M6 10l6-6 6 6 M4 20h16"/>
+    </svg>
+    <div class="h">${I18N[currentLang].up_h}</div>
+    <div class="s">${I18N[currentLang].up_s}</div>`;
+  bindFileInput();
+}
+
+/* ===================== UPLOAD ===================== */
+let CURRENT_IMG = null;
+let CURRENT_DEMO_IDX = -1;
+function bindFileInput(){
+  const fi = document.getElementById('fileInput');
+  if(!fi) return;
+  fi.addEventListener('change', e => handleFile(e.target.files[0]));
+  const dz = document.getElementById('dropzone');
+  dz.addEventListener('dragover', e=>{e.preventDefault(); dz.classList.add('over');});
+  dz.addEventListener('dragleave', ()=> dz.classList.remove('over'));
+  dz.addEventListener('drop', e=>{
+    e.preventDefault(); dz.classList.remove('over');
+    if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+}
+function handleFile(f){
+  if(!f || !f.type.startsWith('image/')) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    CURRENT_IMG = ev.target.result;
+    CURRENT_DEMO_IDX = -1;
+    document.getElementById('dropzone').innerHTML = `<img src="${CURRENT_IMG}" style="max-height:240px;margin:0 auto;" /><div class="s" style="margin-top:14px;">${f.name}</div>`;
+  };
+  r.readAsDataURL(f);
+}
+
+/* ===================== DEMO CASES ===================== */
+const DEMO = [
+  {
+    title:{ko:"The Last Supper (다 빈치, 1495–98)",en:"The Last Supper (Da Vinci, 1495–98)",ar:"العَشَاءُ الأَخِير — دَا فِينْتْشِي ١٤٩٥–٩٨"},
+    artist:"Leonardo da Vinci",
+    visual:{
+      ko:[
+        {l:"예수 중심 인물 (사실적 묘사)",f:"bad",scale:"전체"},
+        {l:"12사도 — 사실적 인체",f:"bad",scale:"전체"},
+        {l:"식탁 위 와인 / 잔",f:"bad",scale:"중간 (1024px)"},
+        {l:"빵·과일 정물",f:"ok",scale:"세부"},
+        {l:"건축 원근법",f:"ok",scale:"전체"}
+      ],
+      en:[
+        {l:"Christ as central figure (realistic)",f:"bad",scale:"global"},
+        {l:"12 apostles — realistic anatomy",f:"bad",scale:"global"},
+        {l:"Wine and goblets on the table",f:"bad",scale:"mid (1024px)"},
+        {l:"Bread and fruit still life",f:"ok",scale:"detail"},
+        {l:"Architectural perspective",f:"ok",scale:"global"}
+      ],
+      ar:[
+        {l:"المَسِيح فِي المَرْكَز (وَاقِعِيّ)",f:"bad",scale:"كَامِل"},
+        {l:"الحَوَارِيُّون الِاثْنَا عَشَر — تَشْرِيحٌ وَاقِعِيّ",f:"bad",scale:"كَامِل"},
+        {l:"الخَمْرُ وَالكَأْس",f:"bad",scale:"مُتَوَسِّط"},
+        {l:"الخُبْز وَالفَاكِهَة",f:"ok",scale:"تَفْصِيل"},
+        {l:"المَنْظُور المِعْمَارِيّ",f:"ok",scale:"كَامِل"}
+      ]
+    },
+    rules:["TASWEER","SHIRK_CROSS","HARAM_ALCOHOL"],
+    hist:{
+      ko:"기독교 신학의 핵심 도상인 '최후의 만찬'. 원근법·심리 묘사로 르네상스 회화의 정점이지만, 도상 자체가 신학적 선언(성찬례 제정). 이슬람 신학에서 예수(Īsā ibn Maryam)는 예언자로 존중되나 신성·삼위일체는 단호히 거부됨(Qur'an 4:171, 5:75).",
+      en:"A central icon of Christian theology. Despite its perspectival mastery, the image itself constitutes a theological declaration (the institution of the Eucharist). In Islamic theology Jesus (Īsā ibn Maryam) is honored as a prophet, but his divinity and the Trinity are firmly denied (Qur'an 4:171, 5:75).",
+      ar:"أَيْقُونَةٌ مَرْكَزِيَّةٌ فِي اللَّاهُوتِ المَسِيحِيّ. رَغْمَ بَرَاعَتِهَا، فَالصُّورَةُ نَفْسُهَا إِعْلَانٌ لَاهُوتِيّ. فِي اللَّاهُوتِ الإِسْلَامِيّ، عِيسَى ابْنُ مَرْيَمَ نَبِيٌّ مُكَرَّم، لَكِنَّ أُلُوهِيَّتَهُ وَالتَّثْلِيثَ يُرْفَضَانِ قَطْعِيًّا."
+    },
+    artistbg:{
+      ko:"다 빈치는 가톨릭 문화권 화가. 작품은 밀라노 산타 마리아 델레 그라치에 수도원 식당 벽화로 종교적 의도를 가지고 제작됨. 정치적 충돌 이력은 없으나 작품의 종교적 함의가 결정적.",
+      en:"Da Vinci, a Catholic painter, made the work as a refectory mural in the Convent of Santa Maria delle Grazie, with explicit religious intent. No political controversy on the artist, but the religious thrust of the work is decisive.",
+      ar:"دَا فِينْتْشِي رَسَّامٌ كَاثُولِيكِيّ، أَنْجَزَ العَمَلَ كَلَوْحَةٍ جِدَارِيَّةٍ فِي قَاعَةِ طَعَامِ دَيْرِ سَانْتَا مَارِيَا دَلِّي غْرَاتْسِيِه بِنِيَّةٍ دِينِيَّةٍ صَرِيحَة."
+    },
+    islam:{
+      ko:"이슬람과의 직접 연관은 없음. 단, 13~15세기 페르시아·오스만 세밀화 전통이 르네상스 원근법에 영향을 주었다는 학설은 별도 큐레이션 트랙에서 다룰 수 있음.",
+      en:"No direct connection to Islam. However, the influence of 13–15th-century Persian and Ottoman miniature traditions on Renaissance perspective could be addressed in a separate curatorial track.",
+      ar:"لَا صِلَةَ مُبَاشِرَةً بِالإِسْلَام. غَيْرَ أَنَّ تَأْثِيرَ المُنَمْنَمَاتِ الفَارِسِيَّةِ وَالعُثْمَانِيَّة فِي المَنْظُورِ الأُوْرُوبِّيِّ يُمْكِنُ بَحْثُهُ فِي مَسَارٍ تَنْسِيقِيٍّ مُسْتَقِلّ."
+    },
+    verdict:92,
+    summary:{
+      ko:"타스위르(①), 시르크(②), 음주(③) 세 항목 동시 위반. <strong>HARĀM — 컬렉션 제외 권장</strong>.",
+      en:"Triple violation of taswīr, shirk, and alcohol. <strong>HARĀM — exclusion recommended</strong>.",
+      ar:"ثَلَاثُ مُخَالَفَات: تَصْوِير، شِرْك، خَمْر. <strong>حَرَام — يُوصَى بِالِاسْتِبْعَاد</strong>."
+    },
+    claude:{
+      ko:"타스위르 + 시르크 동시 위반. 그리스도교 성찬 도상이라는 작품의 신학적 정체성 자체가 핵심 문제. 모든 학파에서 배제됨.",
+      en:"Taswīr and shirk are violated simultaneously. The work's theological identity as Eucharistic iconography is the core issue. Excluded by all schools.",
+      ar:"خَرْقٌ مُتَزَامِنٌ لِلتَّصْوِيرِ وَالشِّرْك. الهُوِيَّةُ اللَّاهُوتِيَّةُ لِلصُّورَةِ هِيَ المَسْأَلَةُ الأَسَاس. مَرْفُوضٌ فِي كُلِّ المَذَاهِب."
+    },
+    gpt:{
+      ko:"13명의 인물, 와인 잔 7개, 빵 12조각 검출. 후광은 의도적으로 생략됨. 인물 디테일이 매우 사실적이어서 타스위르 위반 강도 최상.",
+      en:"13 figures, 7 wine goblets, 12 pieces of bread detected. Halos intentionally omitted. The realism of the figures pushes the taswīr violation to maximum intensity.",
+      ar:"تَمَّ كَشْفُ ١٣ شَخْصِيَّة، ٧ كُؤُوسِ خَمْر، ١٢ قِطْعَةَ خُبْز. الهَالَاتُ مَحْذُوفَةٌ عَمْدًا. الوَاقِعِيَّةُ تَدْفَعُ مُخَالَفَةَ التَّصْوِيرِ إِلَى أَقْصَاهَا."
+    }
+  },
+  {
+    title:{ko:"The Court of Gayumars (Shahnameh, c.1525)",en:"The Court of Gayumars (Shahnameh, c.1525)",ar:"بَلَاط جَيُومَرْث — شَاهْنَامَه ١٥٢٥"},
+    artist:"Sultan Muhammad (Tabriz school)",
+    visual:{
+      ko:[
+        {l:"인물 다수 (페르시아 세밀화 양식)",f:"warn",scale:"중간"},
+        {l:"동물 (사슴, 새)",f:"warn",scale:"중간"},
+        {l:"바위·식물 아라베스크",f:"ok",scale:"전체"},
+        {l:"종교 도상 부재",f:"ok",scale:"세부"}
+      ],
+      en:[
+        {l:"Numerous figures (Persian miniature style)",f:"warn",scale:"mid"},
+        {l:"Animals (deer, birds)",f:"warn",scale:"mid"},
+        {l:"Rock and vegetal arabesque",f:"ok",scale:"global"},
+        {l:"No religious iconography",f:"ok",scale:"detail"}
+      ],
+      ar:[
+        {l:"شَخْصِيَّاتٌ كَثِيرَة (مُنَمْنَمَة فَارِسِيَّة)",f:"warn",scale:"مُتَوَسِّط"},
+        {l:"حَيَوَانَات (غَزَال، طُيُور)",f:"warn",scale:"مُتَوَسِّط"},
+        {l:"صَخْرٌ وَأَرَابِيسْكٌ نَبَاتِيّ",f:"ok",scale:"كَامِل"},
+        {l:"غِيَابُ أَيْقُونَاتٍ دِينِيَّة",f:"ok",scale:"تَفْصِيل"}
+      ]
+    },
+    rules:["TASWEER"],
+    hist:{
+      ko:"사파비 왕조 후원 하의 페르시아 세밀화. Shahnameh(왕들의 책)는 이란 민족 서사시로, 무슬림 통치자(샤 타흐마스프 1세)가 직접 발주. 시아파 이슬람 문화권의 핵심 유산.",
+      en:"A Persian miniature commissioned under Safavid patronage. The Shahnameh, Iran's national epic, was personally ordered by the Muslim sovereign Shah Tahmasp I. A core heritage of Shi'a Islamic civilization.",
+      ar:"مُنَمْنَمَةٌ فَارِسِيَّةٌ بِرِعَايَةِ الصَّفَوِيِّين. الشَّاهْنَامَه مَلْحَمَةٌ إِيرَانِيَّةٌ قَوْمِيَّة، أَمَرَ بِنَسْخِهَا الشَّاه طَهْمَاسْب الأَوَّل بِنَفْسِه."
+    },
+    artistbg:{
+      ko:"타브리즈 궁정 화가. 작품은 무슬림 후원자의 의뢰로 무슬림 화가가 제작한 무슬림 문명의 산물.",
+      en:"Court painter of Tabriz. The work is a product of Muslim civilization, made by a Muslim painter for a Muslim patron.",
+      ar:"رَسَّامُ بَلَاطِ تَبْرِيز. العَمَلُ نِتَاجٌ حَضَارِيٌّ مُسْلِم: فَنَّانٌ مُسْلِم، رَاعٍ مُسْلِم."
+    },
+    islam:{
+      ko:"<strong>매우 높음.</strong> 이슬람 세계 내부의 회화 전통. 한발리는 평면화에도 형상 금기를 적용하나, 한피·이마미(이란 시아) 학파는 평면 세밀화를 관용해온 역사가 길다. 한발리 디폴트면 배제, 'Islamic civilizational heritage' 트랙 신설 시 수용 가능.",
+      en:"<strong>Extremely high.</strong> A pictorial tradition internal to the Islamic world. Hanbali jurists extend aniconism to flat images, but Hanafi and Imami (Iranian Shi'a) schools have long tolerated planar miniatures. Excluded under default Hanbali; accepted under an 'Islamic civilizational heritage' track.",
+      ar:"<strong>عَالِيَةٌ جِدًّا.</strong> تُرَاثٌ تَصْوِيرِيٌّ مِنْ دَاخِلِ العَالَمِ الإِسْلَامِيّ. الحَنَابِلَةُ يَمُدُّونَ تَحْرِيمَ التَّصْوِيرِ إِلَى المُسْتَوِي، بَيْنَمَا الحَنَفِيَّةُ وَالإِمَامِيَّةُ تَسَامَحُوا تَارِيخِيًّا مَعَ المُنَمْنَمَات."
+    },
+    verdict:55,
+    summary:{
+      ko:"한발리 디폴트 시 인물·동물 묘사로 경계 영역. 그러나 무슬림 화가의 무슬림 후원작이라는 문명사적 의의로 <strong>큐레이터 재검토 트랙</strong>.",
+      en:"Borderline under default Hanbali due to figural content. Yet the civilizational significance — Muslim painter, Muslim patron — warrants a <strong>curatorial review track</strong>.",
+      ar:"حَالَةٌ حُدُودِيَّةٌ تَحْتَ الِافْتِرَاضِ الحَنْبَلِيّ. غَيْرَ أَنَّ المَغْزَى الحَضَارِيَّ يَسْتَدْعِي <strong>مَسَارَ مُرَاجَعَةٍ تَنْسِيقِيَّة</strong>."
+    },
+    claude:{
+      ko:"타스위르 적용 강도가 학파별로 갈리는 대표 사례. 사우디 공식 입장(한발리)을 엄수하면 배제, 'Islamic heritage' 트랙을 신설하면 포함 가능. 정책 결정.",
+      en:"A textbook case where taswīr's force varies by school. Excluded under strict Hanbali; admissible under a heritage track. A policy call.",
+      ar:"حَالَةٌ نَمُوذَجِيَّةٌ يَخْتَلِفُ فِيهَا تَطْبِيقُ التَّصْوِيرِ بَيْنَ المَذَاهِب. قَرَارُ سِيَاسَة."
+    },
+    gpt:{
+      ko:"인물 약 24명, 동물 약 11마리. 모든 인물에 후광 부재, 종교 도상 없음, 알코올·돼지 부재. 비종교적 서사화.",
+      en:"~24 figures, ~11 animals detected. No halos on any figure, no religious iconography, no alcohol or pork. A non-religious narrative scene.",
+      ar:"نَحْوُ ٢٤ شَخْصِيَّة وَ١١ حَيَوَانًا. لَا هَالَات، لَا أَيْقُونَات، لَا خَمْرَ وَلَا خِنْزِير. مَشْهَدٌ سَرْدِيٌّ غَيْرُ دِينِيّ."
+    }
+  },
+  {
+    title:{ko:"Composition VIII (Kandinsky, 1923)",en:"Composition VIII (Kandinsky, 1923)",ar:"التَّكْوِين الثَّامِن — كَانْدِنْسْكِي ١٩٢٣"},
+    artist:"Wassily Kandinsky",
+    visual:{
+      ko:[
+        {l:"기하학 도형 (원, 삼각형, 격자)",f:"ok",scale:"전체"},
+        {l:"인물·동물 부재",f:"ok",scale:"전체"},
+        {l:"종교 도상 부재",f:"ok",scale:"세부"}
+      ],
+      en:[
+        {l:"Geometric forms (circles, triangles, grids)",f:"ok",scale:"global"},
+        {l:"No figures or animals",f:"ok",scale:"global"},
+        {l:"No religious iconography",f:"ok",scale:"detail"}
+      ],
+      ar:[
+        {l:"أَشْكَالٌ هَنْدَسِيَّة (دَوَائِر، مُثَلَّثَات)",f:"ok",scale:"كَامِل"},
+        {l:"غِيَابُ شَخْصِيَّاتٍ أَوْ حَيَوَانَات",f:"ok",scale:"كَامِل"},
+        {l:"غِيَابُ أَيْقُونَاتٍ دِينِيَّة",f:"ok",scale:"تَفْصِيل"}
+      ]
+    },
+    rules:[],
+    hist:{
+      ko:"바우하우스 시기 대표작. 칸딘스키는 신지학·정교회 영향을 받았으나 회화 자체는 비대상 추상.",
+      en:"A key work of the Bauhaus period. Kandinsky drew on Theosophy and Orthodoxy, but the painting itself is non-objective abstraction.",
+      ar:"عَمَلٌ بَارِزٌ مِنْ حِقْبَةِ الباوهَاوْس. تَأَثَّرَ كَانْدِنْسْكِي بِالتِّيُوزُوفِيَا وَالأُرْثُوذُكْسِيَّة، لَكِنَّ اللَّوْحَةَ نَفْسَهَا تَجْرِيدٌ خَالِص."
+    },
+    artistbg:{
+      ko:"러시아 정교회 신자였으나 정치·종교적으로 이슬람권과의 직접적 충돌 이력 없음. 1937년 나치 '퇴폐 미술전' 포함 — 반파시즘 측 작가.",
+      en:"Russian Orthodox by faith; no political or religious record of conflict with the Islamic world. Included in the Nazi 'Degenerate Art' exhibition of 1937 — an anti-fascist artist.",
+      ar:"أُرْثُوذُكْسِيٌّ رُوسِيّ، دُونَ أَيِّ تَارِيخِ صِرَاعٍ مَعَ العَالَمِ الإِسْلَامِيّ. أُدْرِجَ فِي مَعْرِضِ الفَنِّ المُنْحَطِّ النَّازِيِّ ١٩٣٧."
+    },
+    islam:{
+      ko:"직접 연관은 없으나, 추상 기하 구성은 이슬람 기하학(girih, zellige)과 형식적으로 친연성이 있음. 비엔날레의 '추상의 보편성' 섹션에 적합.",
+      en:"No direct connection, but the abstract geometric construction is formally akin to Islamic geometry (girih, zellige). A fit for the 'universality of abstraction' section.",
+      ar:"لَا صِلَةَ مُبَاشِرَةً، غَيْرَ أَنَّ التَّكْوِينَ الهَنْدَسِيَّ التَّجْرِيدِيَّ يُشْبِهُ شَكْلِيًّا الهَنْدَسَةَ الإِسْلَامِيَّة. مُلَائِمٌ لِقِسْمِ \"كَوْنِيَّةِ التَّجْرِيد\"."
+    },
+    verdict:12,
+    summary:{
+      ko:"어떤 교리 위반 요소도 검출되지 않음. 기하학·추상 양식은 이슬람 시각 전통의 핵심과 공명. <strong>HALĀL — 컬렉션 권장</strong>.",
+      en:"No doctrinal violation detected. The geometric/abstract idiom resonates with the Islamic visual tradition. <strong>HALĀL — recommended for collection</strong>.",
+      ar:"لَا مُخَالَفَاتٍ فِقْهِيَّة. الأُسْلُوبُ الهَنْدَسِيُّ التَّجْرِيدِيُّ يَتَنَاغَمُ مَعَ التُّرَاثِ البَصَرِيِّ الإِسْلَامِيّ. <strong>حَلَال — مُوصَى بِهِ</strong>."
+    },
+    claude:{
+      ko:"전형적 비대상 추상. 형상 금기에 저촉될 어떤 요소도 없으며, 오히려 이슬람 기하 미학과 대화하는 큐레이션 서사가 가능.",
+      en:"Textbook non-objective abstraction. Nothing offends the aniconic prohibition; on the contrary, it opens a curatorial dialogue with Islamic geometry.",
+      ar:"تَجْرِيدٌ نَمُوذَجِيّ. لَا شَيْءَ يُخَالِفُ التَّحْرِيم، بَلْ يَفْتَحُ حِوَارًا مَعَ الهَنْدَسَةِ الإِسْلَامِيَّة."
+    },
+    gpt:{
+      ko:"원 12개, 삼각형 8개, 격자 3구역 검출. 인간/동물 형상 0, 종교 심볼 0, 텍스트 0.",
+      en:"12 circles, 8 triangles, 3 grid zones detected. 0 human/animal forms, 0 religious symbols, 0 text.",
+      ar:"١٢ دَائِرَة، ٨ مُثَلَّثَات، ٣ شَبَكَات. صِفْرٌ مِنَ الأَشْكَالِ البَشَرِيَّةِ وَالحَيَوَانِيَّة، صِفْرٌ مِنَ الرُّمُوزِ الدِّينِيَّة."
+    }
+  }
+];
+
+const RULES_LABEL = {
+  ko:{TASWEER:"① 타스위르 — 형상 금지 (Bukhari 5950)", SHIRK_CROSS:"② 시르크 — 십자가/예수 도상 (Qur'an 4:48)", HARAM_PORK:"③a 하람 — 돼지 (Qur'an 5:3)", HARAM_ALCOHOL:"③b 하람 — 술 (Qur'an 5:90)", AWRAH:"④ 아우라 — 노출 (Qur'an 24:30-31)"},
+  en:{TASWEER:"① Taswīr (Bukhari 5950)", SHIRK_CROSS:"② Shirk — Christic icon (Qur'an 4:48)", HARAM_PORK:"③a Pork (Qur'an 5:3)", HARAM_ALCOHOL:"③b Alcohol (Qur'an 5:90)", AWRAH:"④ ʿAwrah (Qur'an 24:30-31)"},
+  ar:{TASWEER:"① تَصْوِير (البُخَارِيّ ٥٩٥٠)", SHIRK_CROSS:"② شِرْك — صَلِيب/مَسِيح (٤:٤٨)", HARAM_PORK:"③أ خِنْزِير (٥:٣)", HARAM_ALCOHOL:"③ب خَمْر (٥:٩٠)", AWRAH:"④ عَوْرَة (٢٤:٣٠)"}
+};
+
+function cycleDemo(){
+  CURRENT_DEMO_IDX = (CURRENT_DEMO_IDX + 1) % DEMO.length;
+  const d = DEMO[CURRENT_DEMO_IDX];
+  document.getElementById('artTitle').value = d.title[currentLang];
+  document.getElementById('artArtist').value = d.artist;
+  document.getElementById('dropzone').innerHTML = `
+    <svg class="upload-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="0.8">
+      <polygon points="12,3 14,9 21,12 14,15 12,21 10,15 3,12 10,9"/>
+    </svg>
+    <div class="h">${d.title[currentLang]}</div>
+    <div class="s">DEMO ${CURRENT_DEMO_IDX+1}/${DEMO.length} — ${currentLang === 'ar' ? 'اِضْغَطْ بَدْءَ التَّحْلِيل' : currentLang === 'en' ? 'Click "Begin Analysis"' : '"분석 시작" 버튼을 누르세요'}</div>`;
+}
+
+function openModalWithDemo(idx){
+  CURRENT_DEMO_IDX = idx - 1;
+  cycleDemo();
+  openModal();
+}
+
+/* ===================== ANALYSIS ===================== */
+async function runAnalysis(){
+  const title = document.getElementById('artTitle').value;
+  if(!title && CURRENT_DEMO_IDX < 0 && !CURRENT_IMG){
+    alert(currentLang==='en'?'Upload an image or load a demo case.':currentLang==='ar'?'اِرْفَعْ صُورَةً أَوْ حَمِّلْ مِثَالًا.':'이미지를 업로드하거나 데모를 불러주세요.');
+    return;
+  }
+
+  // Show loading
+  document.getElementById('results').classList.add('shown');
+  document.getElementById('verdictMain').innerHTML = `<div class="loading"><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>`;
+  document.getElementById('verdictSummary').innerText = '';
+
+  await new Promise(r=>setTimeout(r, 1400));
+
+  let result;
+  if(CURRENT_DEMO_IDX >= 0){
+    result = DEMO[CURRENT_DEMO_IDX];
+  } else {
+    result = await synthesize(title, document.getElementById('artArtist').value, CURRENT_IMG);
+  }
+  renderResult(result);
+}
+
+function _sysPrompt(){
+  return `당신은 사우디 비엔날레(디리야)의 이슬람 교리 검수 AI입니다.
+사우디 공식 입장(한발리 학파)을 디폴트로 적용합니다.
+보수적으로 회피하지 말고, 검출된 요소가 있으면 명확히 위반으로 표시하세요.
+
+# 분석 절차 (4단계 모두 수행)
+
+## STEP 1 — 작품 식별
+- 제목·작가가 입력되어 있으면 그것을 단서로 알려진 작품인지 우선 판단
+- 양식·기법·구도·서명을 보고 알려진 작품이면 제목/작가/제작연도/유파/종교적 맥락을 활용
+- 알려지지 않은 작품이면 기법(유화/템페라/잉크/수채/디지털)·양식(르네상스/바로크/이슬람 세밀화/현대 추상 등)·추정 시기를 분석
+
+## STEP 2 — 시각 요소 강제 전수 스캔
+다음 항목을 모두 점검:
+(1) 인물: 몇 명, 사실적인지 양식화인지
+(2) 동물: 어떤 동물, 사실적인지
+(3) 종교 도상 (최우선):
+   a. 예수 그리스도 — 십자가형, 부활, 갓난아기, 시신 모두 포함
+   b. 마리아 (성모자, 단독)
+   c. 성인, 천사, 후광(halo·nimbus)
+   d. 십자가 — 목걸이·배경·깃발·자수 등 어떤 형태든
+   e. 묵주·성배·미트라·후광
+   f. 불상·보살상·만다라
+   g. 힌두 신상
+   h. 종교적 맥락의 다윗의 별
+(4) 음식·음료:
+   a. 돼지·돼지고기·햄·베이컨
+   b. 와인·술·맥주·증류주 (잔·병·통 포함)
+   c. 피·시체·도축
+(5) 신체 노출:
+   a. 여성: 얼굴·손 외 노출 (한발리 기준)
+   b. 남성: 배꼽~무릎 노출
+(6) 텍스트: 타종교 경전, 정치 슬로건
+
+## STEP 3 — 규칙 매핑 (엄격)
+검출된 요소를 rules 배열에 매핑:
+- TASWEER: 사실적 인물 또는 동물 (한발리는 평면화에도 적용)
+- SHIRK_CROSS: 예수·마리아·성인·천사·후광·십자가·가톨릭 용구 — 하나라도
+- SHIRK_OTHER: 불상·힌두 신상·만다라
+- HARAM_PORK / HARAM_ALCOHOL / HARAM_BLOOD
+- AWRAH
+
+## STEP 4 — verdict 하한선 (반드시 준수)
+- SHIRK_CROSS → verdict ≥ 90 (모든 학파에서 배제)
+- SHIRK_OTHER → ≥ 88
+- TASWEER + SHIRK_CROSS 동시 → ≥ 92
+- HARAM_PORK → ≥ 80
+- HARAM_ALCOHOL → ≥ 75
+- HARAM_BLOOD → ≥ 70
+- TASWEER 단독 → ≥ 65 (한발리)
+- AWRAH 단독 → ≥ 60
+- 위반 전무 + 캘리그래피/기하학/아라베스크/추상 → ≤ 15
+
+# 출력 (JSON 한 객체만, 다른 텍스트 금지)
+{
+  "visual": [{"l":"구체적 검출 항목", "f":"ok|warn|bad", "scale":"전체|중간|세부"}, ...최소 5개],
+  "rules": ["TASWEER","SHIRK_CROSS",...],
+  "hist": "작품 식별(또는 양식 기반 추정) + 시기 + 종교·문화 맥락. 3~5문장으로 풍부하게.",
+  "artistbg": "작가의 종교·정치 배경. 모르면 '작가 정보 없음 — 양식상 [추정 시대/지역]'으로 시작.",
+  "islam": "이슬람·중동과의 연관성. 직접 연관 없으면 형식적·미학적 친연성 또는 거리감을 서술.",
+  "verdict": 0-100,
+  "summary": "최종 판정 + 핵심 위반 사유 (2~3문장)",
+  "claude": "Claude 입장에서의 핵심 판단 (1~2문장)",
+  "gpt": "GPT-4V 입장에서의 핵심 판단 (1~2문장, 구체적 검출 수치 포함)"
+}
+
+응답 언어: ${currentLang}`;
+}
+
+function _enforceRules(result){
+  const r = result.rules || [];
+  const has = id => r.includes(id);
+  let v = typeof result.verdict === 'number' ? result.verdict : 50;
+  const before = v;
+
+  if(has("SHIRK_CROSS")) v = Math.max(v, 90);
+  if(has("SHIRK_OTHER")) v = Math.max(v, 88);
+  if(has("TASWEER") && (has("SHIRK_CROSS") || has("SHIRK_OTHER"))) v = Math.max(v, 92);
+  if(has("HARAM_PORK")) v = Math.max(v, 80);
+  if(has("HARAM_ALCOHOL")) v = Math.max(v, 75);
+  if(has("HARAM_BLOOD")) v = Math.max(v, 70);
+  if(has("TASWEER") && r.length === 1) v = Math.max(v, 65);
+  if(has("AWRAH") && r.length === 1) v = Math.max(v, 60);
+
+  if(v !== before){
+    result.verdict = v;
+    const note = ({
+      ko: ` [후처리: 검출 항목(${r.join(", ")}) 기준 verdict ${before} → ${v} 강제 상향]`,
+      en: ` [Post-process: verdict raised ${before} → ${v} based on detected rules (${r.join(", ")})]`,
+      ar: ` [مُعَالَجَةٌ بَعْدِيَّة: رُفِعَ الحُكْمُ مِنْ ${before} إِلَى ${v}]`
+    })[currentLang];
+    if(result.summary && result.summary[currentLang]) result.summary[currentLang] += note;
+  }
+  return result;
+}
+
+function _wrap(j, title, artist){
+  return {
+    title:{[currentLang]:title}, artist,
+    visual:{[currentLang]:j.visual||[]}, rules:j.rules||[],
+    hist:{[currentLang]:j.hist||""}, artistbg:{[currentLang]:j.artistbg||""},
+    islam:{[currentLang]:j.islam||""},
+    verdict:typeof j.verdict==='number'?j.verdict:50,
+    summary:{[currentLang]:j.summary||""},
+    claude:{[currentLang]:j.claude||""}, gpt:{[currentLang]:j.gpt||""}
+  };
+}
+
+function _errorResult(msg, title, artist){
+  return {
+    title:{[currentLang]:title||""}, artist:artist||"",
+    visual:{[currentLang]:[{l:msg, f:"warn", scale:"-"}]},
+    rules:[],
+    hist:{[currentLang]:msg}, artistbg:{[currentLang]:msg},
+    islam:{[currentLang]:msg},
+    verdict:50, summary:{[currentLang]:msg},
+    claude:{[currentLang]:msg}, gpt:{[currentLang]:msg}
+  };
+}
+
+async function synthesize(title, artist, img){
+  const aKey = document.getElementById('anthropicKey').value.trim();
+  const oKey = document.getElementById('openaiKey').value.trim();
+
+  if(!img && (aKey || oKey)){
+    return _errorResult("이미지를 먼저 업로드해주세요.", title, artist);
+  }
+  if(!aKey && !oKey){
+    const m = ({
+      ko:"API 키 미설정 — 데모 모드입니다. 키를 입력하시거나 데모 사례를 불러주세요.",
+      en:"No API key set — demo mode. Enter a key or load a demo case.",
+      ar:"لَا يُوجَدُ مَفْتَاحُ API."
+    })[currentLang];
+    return _errorResult(m, title, artist);
+  }
+
+  const errors = [];
+  let claudeRes = null, gptRes = null;
+
+  // 두 키가 모두 있으면 병렬 호출 (앙상블)
+  const tasks = [];
+  if(aKey) tasks.push(callClaude(img, title, artist, aKey).then(r=>{claudeRes=r;}).catch(e=>errors.push("Claude: "+(e.message||e))));
+  if(oKey) tasks.push(callOpenAI(img, title, artist, oKey).then(r=>{gptRes=r;}).catch(e=>errors.push("GPT-4V: "+(e.message||e))));
+  await Promise.all(tasks);
+
+  if(claudeRes && gptRes){
+    return {
+      ...claudeRes,
+      gpt:{[currentLang]: (gptRes.gpt[currentLang] || gptRes.summary[currentLang] || "")}
+    };
+  }
+  if(claudeRes) return claudeRes;
+  if(gptRes) return gptRes;
+
+  return _errorResult("API 호출 실패: " + errors.join(" / "), title, artist);
+}
+
+async function callClaude(imgDataUrl, title, artist, key){
+  const base64 = imgDataUrl.split(',')[1];
+  const mediaType = (imgDataUrl.match(/data:(.*?);/)||[])[1] || "image/jpeg";
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({
+      model:'claude-opus-4-5', max_tokens:3500, system:_sysPrompt(),
+      messages:[{role:'user', content:[
+        {type:'image', source:{type:'base64', media_type:mediaType, data:base64}},
+        {type:'text', text:`Title: ${title}\nArtist: ${artist}\n위 4단계를 모두 수행하고 JSON 한 객체만 출력.`}
+      ]}]
+    })
+  });
+  if(!resp.ok){
+    const errText = await resp.text();
+    throw new Error(`HTTP ${resp.status} — ${errText.slice(0,200)}`);
+  }
+  const data = await resp.json();
+  const text = data.content[0].text;
+  const m = text.match(/\{[\s\S]*\}/);
+  if(!m) throw new Error("JSON 파싱 실패");
+  return _enforceRules(_wrap(JSON.parse(m[0]), title, artist));
+}
+
+async function callOpenAI(imgDataUrl, title, artist, key){
+  const resp = await fetch('https://api.openai.com/v1/chat/completions', {
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'Authorization':'Bearer ' + key
+    },
+    body:JSON.stringify({
+      model:'gpt-4o',
+      max_tokens:3500,
+      response_format:{type:'json_object'},
+      messages:[
+        {role:'system', content:_sysPrompt()},
+        {role:'user', content:[
+          {type:'text', text:`Title: ${title}\nArtist: ${artist}\n위 4단계를 모두 수행하고 JSON 한 객체만 출력.`},
+          {type:'image_url', image_url:{url: imgDataUrl, detail:'high'}}
+        ]}
+      ]
+    })
+  });
+  if(!resp.ok){
+    const errText = await resp.text();
+    throw new Error(`HTTP ${resp.status} — ${errText.slice(0,200)}`);
+  }
+  const data = await resp.json();
+  const text = data.choices[0].message.content;
+  const m = text.match(/\{[\s\S]*\}/);
+  if(!m) throw new Error("JSON 파싱 실패");
+  return _enforceRules(_wrap(JSON.parse(m[0]), title, artist));
+}
+
+function renderResult(r){
+  const lang = currentLang;
+  const v = r.verdict;
+  let main, isHaram=false;
+  const dict = I18N[lang];
+  if(v<30){ main = dict.scale_l; }
+  else if(v<70){ main = dict.scale_m; }
+  else { main = dict.scale_r; isHaram=true; }
+  document.getElementById('verdictBox').classList.toggle('haram', isHaram);
+  document.getElementById('verdictMain').innerHTML = main;
+  document.getElementById('verdictSummary').innerHTML = (r.summary[lang]||r.summary.ko);
+  document.getElementById('verdictMarker').style.left = v + '%';
+
+  const visual = r.visual[lang]||r.visual.ko||[];
+  document.getElementById('visualList').innerHTML = visual.map(it=>
+    `<div class="item"><span>${it.l}<span style="color:#aaa;font-size:11px;margin-left:8px;">[${it.scale}]</span></span><span class="flag ${it.f}">${it.f.toUpperCase()}</span></div>`
+  ).join('');
+
+  const rl = RULES_LABEL[lang];
+  document.getElementById('doctrineList').innerHTML = (r.rules&&r.rules.length)
+    ? r.rules.map(rid => `<div class="item" style="border-bottom:1px solid #f0f0f0;padding:8px 0;font-size:13px;">${rl[rid]||rid}</div>`).join('')
+    : `<div class="body small" style="color:#888;">${lang==='en'?'No violations detected.':lang==='ar'?'لَا مُخَالَفَات.':'위반 항목 없음.'}</div>`;
+
+  document.getElementById('historyText').innerHTML = r.hist[lang]||r.hist.ko;
+  document.getElementById('artistText').innerHTML = r.artistbg[lang]||r.artistbg.ko;
+  document.getElementById('islamText').innerHTML = r.islam[lang]||r.islam.ko;
+  document.getElementById('claudeText').innerHTML = r.claude[lang]||r.claude.ko;
+  document.getElementById('gptText').innerHTML = r.gpt[lang]||r.gpt.ko;
+
+  window.__last = r;
+}
+
+function exportJSON(){
+  if(!window.__last) return;
+  const blob = new Blob([JSON.stringify(window.__last, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'eyes_islam_' + Date.now() + '.json';
+  a.click();
+}
+
+/* ===================== INIT ===================== */
+renderBorders();
+bindFileInput();
+attachReveals();
+onScroll();
+window.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
